@@ -12,6 +12,13 @@ public final class Constants {
 	public static final float SMALL_WIDTH           = 0.6F;
 	public static final float SMALL_HEIGHT          = 0.8F;
 	public static final float SMALL_HEIGHT_SNEAKING = 0.5F;
+	public static final float SMALL_HEIGHT_DILUTED = 1.5F;
+	public static final float SMALL_HEIGHT_SNEAKING_DILUTED = 1.0F;
+	public static final float SMALL_HEIGHT_DENSE = 0.5F;
+	public static final float SMALL_HEIGHT_SNEAKING_DENSE = 0.3F;
+
+	// INVENTORY
+	public static final int HOTBAR_SIZE = 9;
 
 	// FLIGHT
 	public static final double FLIGHT_IDLE_SPEED = 0.0;

@@ -1,10 +1,12 @@
 package andres451.potionsmod.mixin;
 
+import andres451.potionsmod.PotionVariant;
 import andres451.potionsmod.registry.ModEffects;
 import net.minecraft.core.block.Block;
 import net.minecraft.core.data.gamerule.GameRule;
 import net.minecraft.core.entity.Entity;
 import net.minecraft.core.entity.player.Player;
+import net.minecraft.core.item.ItemStack;
 import net.minecraft.core.util.helper.DamageType;
 import net.minecraft.core.world.World;
 import org.spongepowered.asm.mixin.Mixin;
@@ -85,9 +87,15 @@ public abstract class PlayerMixin {
 		Player self = (Player) (Object) this;
 		if (self.isPlayerSleeping()) return;
 		if (ModEffects.has(self, ModEffects.SMALL)) {
+			float height = SMALL_HEIGHT, sneak = SMALL_HEIGHT_SNEAKING;
+			switch (ModEffects.variantOf(self, ModEffects.SMALL)) {
+				case DILUTED -> { height = SMALL_HEIGHT_DILUTED; sneak = SMALL_HEIGHT_SNEAKING_DILUTED; }
+				case DENSE -> { height = SMALL_HEIGHT_DENSE; sneak = SMALL_HEIGHT_SNEAKING_DENSE; }
+				default -> { }
+			}
 			this.isDwarf = true;
 			self.bbWidth = SMALL_WIDTH;
-			self.bbHeight = self.isSneaking() ? SMALL_HEIGHT_SNEAKING : SMALL_HEIGHT;
+			self.bbHeight = self.isSneaking() ? sneak : height;
 			self.setBounds();
 		}
 	}
@@ -96,7 +104,24 @@ public abstract class PlayerMixin {
 		at = @At(value = "INVOKE",
 			target = "Lnet/minecraft/core/world/World;getGameRuleValue(Lnet/minecraft/core/data/gamerule/GameRule;)Ljava/lang/Object;"))
 	private Object keepInventory(World world, GameRule<?> rule) {
-		if (ModEffects.has((Player) (Object) this, ModEffects.INVENTORY)) return Boolean.TRUE;
+		Player self = (Player) (Object) this;
+		if (ModEffects.has(self, ModEffects.INVENTORY)) {
+			if (ModEffects.variantOf(self, ModEffects.INVENTORY) == PotionVariant.DILUTED) potions$dropLoose(self);
+			return Boolean.TRUE;
+		}
 		return world.getGameRuleValue(rule);
+	}
+
+	private static void potions$dropLoose(Player p) {
+		if (p.world.isClientSide) return;
+		ItemStack[] inv = p.inventory.mainInventory;
+		int start = p.inventory.getHotbarOffset();
+		for (int i = 0; i < inv.length; i++) {
+			if (i >= start && i < start + HOTBAR_SIZE) continue;
+			ItemStack s = inv[i];
+			if (s == null) continue;
+			p.dropItem(s, true);
+			inv[i] = null;
+		}
 	}
 }

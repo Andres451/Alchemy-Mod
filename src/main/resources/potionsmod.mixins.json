@@ -33,7 +33,9 @@
     "teleport.PlayerLocalMixinHop",
     "farm.PlayerControllerSPMixinFarm",
     "catalyst.CatalystOptionsMixin",
-    "catalyst.CatalystEffectsClientMixin"
+    "catalyst.CatalystEffectsClientMixin",
+    "catalyst.EffectRendererManagerMixin",
+    "render.MobRendererPlayerMixin"
   ],
   "server": [
     "gui.PlayerServerMixinPotionsScreens",

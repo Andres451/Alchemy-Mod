@@ -205,4 +205,26 @@ public class ModEffects {
 		int floor = (int) Math.floor(d);
 		return Math.random() < d - floor ? floor + 1 : floor;
 	}
+
+	public static boolean isPotionEffect(Effect effect) {
+		for (Effect e : ALL) if (e == effect) return true;
+		return false;
+	}
+
+	public static String label(EffectStack stack) {
+		PotionVariant v = PotionVariant.fromStackAmount(stack.getAmount());
+		if (v == PotionVariant.NORMAL) return "";
+		return "x" + plain(v.strength());
+	}
+
+	public static String variantName(EffectStack stack) {
+		PotionVariant v = PotionVariant.fromStackAmount(stack.getAmount());
+		if (v == PotionVariant.NORMAL) return "";
+		String name = v == PotionVariant.DILUTED ? "Diluted" : "Dense";
+		return name + " x" + plain(v.strength());
+	}
+
+	private static String plain(double d) {
+		return java.math.BigDecimal.valueOf(d).stripTrailingZeros().toPlainString();
+	}
 }

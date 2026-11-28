@@ -67,7 +67,7 @@ public class PotionEffects {
 			by += 1;
 		}
 		REPOSITION_TARGETS.put(p, new double[]{x, by, z, p.dimension});
-		ModEffects.give(p, REPOSITION, REPOSITION_DURATION, 1);
+		ModEffects.give(p, REPOSITION, REPOSITION_DURATION, 1, v);
 	}
 
 	private static final String REPOSITION_SOUND = "potionsmod:teleport";
@@ -86,7 +86,7 @@ public class PotionEffects {
 	}
 
 	private static void startAstral(Player p, PotionVariant v) {
-		if (ModEffects.has(p, ModEffects.ASTRAL)) return;
+		if (ModEffects.has(p, ModEffects.ASTRAL) && ModEffects.variantOf(p, ModEffects.ASTRAL) == v) return;
 		ModEffects.give(p, ASTRAL, ASTRAL_DURATION, 1, v);
 	}
 
@@ -146,7 +146,8 @@ public class PotionEffects {
 		if (!travel(p, h)) { POPPING_ORIGIN.remove(p); return; }
 		p.fallDistance = 0.0F;
 		p.world.playSoundAtEntity(null, p, REPOSITION_SOUND, 1.0F, 1.0F);
-		ModEffects.give(p, POPPING, POPPING_DURATION, 1);
+		ModEffects.give(p, POPPING, POPPING_DURATION, 1, v);
+		if (v == PotionVariant.DENSE) p.heal(p.getMaxHealth());
 	}
 
 	public static void finishPopping(Player p) {
