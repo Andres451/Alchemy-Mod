@@ -5,6 +5,8 @@ import andres451.potionsmod.d_interface.IDimensionHop;
 import andres451.potionsmod.d_interface.ISomnia;
 import andres451.potionsmod.d_interface.ITeleportSync;
 import andres451.potionsmod.registry.ModEffects;
+import net.minecraft.core.block.Block;
+import net.minecraft.core.block.BlockLogicPortal;
 import net.minecraft.core.entity.EntityItem;
 import net.minecraft.core.entity.player.Player;
 
@@ -18,6 +20,8 @@ import net.minecraft.core.world.chunk.provider.ChunkProvider;
 import net.minecraft.core.world.pos.ChunkPos;
 import net.minecraft.core.world.pos.TilePos;
 import org.joml.primitives.AABBd;
+
+import java.util.ArrayList;
 
 public class PotionEffects {
 	public static void apply(String color, Player player, PotionVariant v) {
@@ -49,6 +53,8 @@ public class PotionEffects {
 			default: break;
 		}
 	}
+
+	// WARP
 
 	private static final java.util.Map<Player, double[]> REPOSITION_TARGETS = new java.util.WeakHashMap<>();
 
@@ -90,10 +96,15 @@ public class PotionEffects {
 		p.world.playSoundAtEntity(null, p, REPOSITION_SOUND, 0.7F, 1.0F);
 	}
 
+
+	// ASTRAL
+
 	private static void startAstral(Player p, PotionVariant v) {
 		if (ModEffects.has(p, ModEffects.ASTRAL) && ModEffects.variantOf(p, ModEffects.ASTRAL) == v) return;
 		ModEffects.give(p, ASTRAL, ASTRAL_DURATION, 1, v);
 	}
+
+	// RECALL
 
 	public record Hop(int dim, int mode, double x, double y, double z) {}
 
@@ -167,24 +178,95 @@ public class PotionEffects {
 			: new Hop(dim, 2, 0, 0, 0);
 	}
 
+	// INVENTORY
+
 	private static void sendNearbyItemsToSpawn(Player p) {
 		World w = p.world;
 		if (w.isClientSide) return;
 
 		Hop h = spawnHop(p);
-		double[] dest = destination(w, h);
+		boolean sameDimension = h.dim() == p.dimension;
+		double[] dest = sameDimension ? destination(w, h) : portalDestination(p);
+		if (dest == null) {
+			return;
+		}
 
 		double r = INVENTORY_DENSE_RADIUS;
 		AABBd box = new AABBd(p.x, p.y, p.z, p.x, p.y, p.z);
 		MathHelper.aabbGrow(box, r, r, r, box);
 
 		int moved = 0;
-		for (EntityItem e : w.getEntitiesWithinAABB(EntityItem.class, box)) {
+		for (EntityItem e : new ArrayList<>(w.getEntitiesWithinAABB(EntityItem.class, box))) {
 			if (e.removed || e.distanceTo(p.x, p.y, p.z) > r) continue;
 			e.setPos(dest[0], dest[1], dest[2]);
 			e.xd = 0; e.yd = 0; e.zd = 0;
 			moved++;
 		}
 		if (moved > 0) w.playSoundAtEntity(null, p, REPOSITION_SOUND, 0.7F, 1.4F);
+	}
+
+	private static final java.util.Map<java.util.UUID, java.util.Map<Integer, int[]>> PORTALS =
+		new java.util.concurrent.ConcurrentHashMap<>();
+
+	private static TilePos findPortalBlock(Player p) {
+		World w = p.world;
+		int x0 = MathHelper.floor(p.bb.minX) - 1, x1 = MathHelper.floor(p.bb.maxX) + 1;
+		int y0 = MathHelper.floor(p.bb.minY) - 1, y1 = MathHelper.floor(p.bb.maxY) + 1;
+		int z0 = MathHelper.floor(p.bb.minZ) - 1, z1 = MathHelper.floor(p.bb.maxZ) + 1;
+		double cy = p.bb.minY + 1.0;
+		TilePos best = null;
+		double bestD = Double.MAX_VALUE;
+		for (int x = x0; x <= x1; x++) {
+			for (int y = y0; y <= y1; y++) {
+				for (int z = z0; z <= z1; z++) {
+					TilePos t = new TilePos(x, y, z);
+					if (!Block.hasLogicClass(w.getBlockType(t), BlockLogicPortal.class)) continue;
+					double dx = x + 0.5 - p.x, dy = y + 0.5 - cy, dz = z + 0.5 - p.z;
+					double d = dx * dx + dy * dy + dz * dz;
+					if (d < bestD) { bestD = d; best = t; }
+				}
+			}
+		}
+		return best;
+	}
+
+	public static void rememberPortal(Player p) {
+		if (p.world.isClientSide || p.uuid == null) return;
+		TilePos t = findPortalBlock(p);
+		if (t == null) return;
+		int[] pos = {t.x, t.y, t.z};
+		int[] old = portalOf(p.uuid, p.dimension);
+		if (old != null && java.util.Arrays.equals(old, pos)) return;
+		setPortal(p.uuid, p.dimension, pos);
+	}
+
+	private static double[] portalDestination(Player p) {
+		int[] pos = portalOf(p.uuid, p.dimension);
+		if (pos == null) {
+			return null;
+		}
+		World w = p.world;
+		double[] d = destination(w, new Hop(p.dimension, 0, pos[0] + 0.5, pos[1] + 0.1, pos[2] + 0.5));
+		if (!Block.hasLogicClass(w.getBlockType(new TilePos(pos[0], pos[1], pos[2])), BlockLogicPortal.class)) {
+			forgetPortal(p.uuid, p.dimension);
+			return null;
+		}
+		return d;
+	}
+
+	public static int[] portalOf(java.util.UUID id, int dim) {
+		if (id == null) return null;
+		java.util.Map<Integer, int[]> m = PORTALS.get(id);
+		return m == null ? null : m.get(dim);
+	}
+
+	public static void setPortal(java.util.UUID id, int dim, int[] pos) {
+		if (id == null) return;
+		PORTALS.computeIfAbsent(id, k -> new java.util.concurrent.ConcurrentHashMap<>()).put(dim, pos);
+	}
+
+	private static void forgetPortal(java.util.UUID id, int dim) {
+		java.util.Map<Integer, int[]> m = PORTALS.get(id);
+		if (m != null) m.remove(dim);
 	}
 }

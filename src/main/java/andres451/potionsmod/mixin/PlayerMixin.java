@@ -1,6 +1,9 @@
 package andres451.potionsmod.mixin;
 
+import com.mojang.nbt.tags.CompoundTag;
+import net.minecraft.core.util.helper.DyeColor;
 import andres451.potionsmod.PotionVariant;
+import andres451.potionsmod.effect.PotionEffects;
 import andres451.potionsmod.registry.ModEffects;
 import net.minecraft.core.block.Block;
 import net.minecraft.core.data.gamerule.GameRule;
@@ -19,7 +22,6 @@ import static andres451.potionsmod.Config.*;
 
 @Mixin(value = Player.class, remap = false)
 public abstract class PlayerMixin {
-
 	@ModifyArg(
 		method = "attackTargetEntityWithCurrentItem",
 		at = @At(value = "INVOKE",
@@ -100,6 +102,8 @@ public abstract class PlayerMixin {
 		}
 	}
 
+	// INVENTORY
+
 	@Redirect(method = "onDeath",
 		at = @At(value = "INVOKE",
 			target = "Lnet/minecraft/core/world/World;getGameRuleValue(Lnet/minecraft/core/data/gamerule/GameRule;)Ljava/lang/Object;"))
@@ -122,6 +126,35 @@ public abstract class PlayerMixin {
 			if (s == null) continue;
 			p.dropItem(s, true);
 			inv[i] = null;
+		}
+	}
+
+	@Inject(method = "handlePortal", at = @At("HEAD"))
+	private void potions$rememberPortal(int portalBlockId, DyeColor portalColor, CallbackInfo ci) {
+		PotionEffects.rememberPortal((Player) (Object) this);
+	}
+
+	@Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
+	private void potions$savePortals(CompoundTag tag, CallbackInfo ci) {
+		Player self = (Player) (Object) this;
+		for (int dim = 0; dim < INVENTORY_PORTAL_DIMS; dim++) {
+			int[] pos = PotionEffects.portalOf(self.uuid, dim);
+			if (pos == null) continue;
+			tag.putInt("PotionsPortal" + dim + "X", pos[0]);
+			tag.putInt("PotionsPortal" + dim + "Y", pos[1]);
+			tag.putInt("PotionsPortal" + dim + "Z", pos[2]);
+		}
+	}
+
+	@Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
+	private void potions$loadPortals(CompoundTag tag, CallbackInfo ci) {
+		Player self = (Player) (Object) this;
+		for (int dim = 0; dim < INVENTORY_PORTAL_DIMS; dim++) {
+			String k = "PotionsPortal" + dim;
+			if (tag.containsKey(k + "X") && tag.containsKey(k + "Y") && tag.containsKey(k + "Z")) {
+				PotionEffects.setPortal(self.uuid, dim,
+					new int[]{tag.getInteger(k + "X"), tag.getInteger(k + "Y"), tag.getInteger(k + "Z")});
+			}
 		}
 	}
 }

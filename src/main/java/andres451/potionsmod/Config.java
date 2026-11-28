@@ -50,6 +50,7 @@ public final class Config {
 	// INVENTORY
 	public static int INVENTORY_DURATION;
 	public static double INVENTORY_DENSE_RADIUS;
+	public static int INVENTORY_PORTAL_DIMS;
 
 	// SOMNIA
 	public static int SOMNIA_DURATION;
@@ -78,7 +79,6 @@ public final class Config {
 	// VARIANTS
 	public static double DILUTED_DURATION_FACTOR, DILUTED_STRENGTH_FACTOR;
 	public static double DENSE_DURATION_FACTOR, DENSE_STRENGTH_FACTOR;
-
 
 	public static void load() {
 		Toml t = new Toml("Alchemy configuration - Durations are in SECONDS");
@@ -124,7 +124,8 @@ public final class Config {
 
 		t.addCategory("Inventory")
 			.addEntry("duration", 3)
-			.addEntry("dense_radius", 8.0);
+			.addEntry("dense_radius", 8.0)
+			.addEntry("portal_dimensions", 9);
 
 		t.addCategory("Somnia")
 			.addEntry("duration", 3);
@@ -192,6 +193,7 @@ public final class Config {
 
 		INVENTORY_DURATION = secs("Inventory.duration");
 		INVENTORY_DENSE_RADIUS = CFG.getDouble("Inventory.dense_radius");
+		INVENTORY_PORTAL_DIMS = CFG.getInt("Inventory.portal_dimensions");
 
 		SOMNIA_DURATION = secs("Somnia.duration");
 
