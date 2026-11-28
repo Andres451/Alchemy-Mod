@@ -134,7 +134,6 @@ public class FarmHelper {
 						String n = f.getName();
 						if (n.startsWith("CROPS_") && !n.endsWith("_TOP") && f.get(null) instanceof Block<?> b) {
 							modCrops.add(b);
-							PotionsMod.LOGGER.info("Potions.Farm: stardew crop {}", n);
 						}
 					}
 				} catch (Exception e) {

@@ -1,6 +1,8 @@
 package andres451.potionsmod.mixin.somnia;
 
+import andres451.potionsmod.PotionVariant;
 import andres451.potionsmod.d_interface.ISomnia;
+import andres451.potionsmod.effect.SomniaHelper;
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.util.helper.MathHelper;
 import net.minecraft.core.world.World;
@@ -20,12 +22,14 @@ public abstract class PlayerMixinSomnia implements ISomnia {
 
 	@Unique
 	private boolean potions$potionSleep;
+	@Unique private boolean potions$denseSleep;
+	@Unique private double potions$sx, potions$sy, potions$sz;
 
 	@Invoker("setPlayerSleeping")
 	abstract void potions$invokeSleep(int x, int y, int z);
 
 	@Override
-	public void potions$somnia() {
+	public void potions$somnia(PotionVariant v) {
 		Player self = (Player) (Object) this;
 		if (self.isPlayerSleeping() || !self.isAlive()) return;
 
@@ -34,8 +38,19 @@ public abstract class PlayerMixinSomnia implements ISomnia {
 		self.setPlayerSpawnPoint(new TilePos(x, y, z));
 		potions$spawnDim = self.dimension;
 
+		if (v == PotionVariant.DENSE) {
+			SomniaHelper.explodeSafely(self);
+			SomniaHelper.placeFloor(self.world, x, y, z);
+		}
+
 		potions$potionSleep = true;
 		potions$invokeSleep(x, y, z);
+
+		if (v == PotionVariant.DENSE) {
+			potions$denseSleep = true;
+			potions$sx = self.x; potions$sy = self.y; potions$sz = self.z;
+		}
+		if (v == PotionVariant.DILUTED) SomniaHelper.buildCapsule(self.world, x, y, z);
 	}
 
 	@Inject(method = "isInBed", at = @At("HEAD"), cancellable = true)
@@ -52,6 +67,21 @@ public abstract class PlayerMixinSomnia implements ISomnia {
 	@Inject(method = "wakeUpPlayer", at = @At("HEAD"))
 	private void potions$wake(boolean a, boolean b, CallbackInfo ci) {
 		potions$potionSleep = false;
+		if (potions$denseSleep) {
+			potions$denseSleep = false;
+			((Player) (Object) this).fallDistance = 0.0F;
+		}
+	}
+
+	@Inject(method = "tick", at = @At("HEAD"))
+	private void potions$holdDenseSleep(CallbackInfo ci) {
+		if (!potions$denseSleep) return;
+		Player self = (Player) (Object) this;
+		if (!self.isPlayerSleeping()) { potions$denseSleep = false; return; }
+		self.setPos(potions$sx, potions$sy, potions$sz);
+		self.xd = self.yd = self.zd = 0.0;
+		self.fallDistance = 0.0F;
+		self.remainingFireTicks = 0;
 	}
 
 	//SAVE POINT OTHER DIMENSIONS

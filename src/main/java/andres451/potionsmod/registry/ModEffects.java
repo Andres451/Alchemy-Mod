@@ -92,7 +92,8 @@ public class ModEffects {
 		@Override
 		public <T> void expired(EffectStack stack, EffectContainer<T> container) {
 			if (container.getParent() instanceof Player p) {
-				if (!p.world.isClientSide) ((ISomnia) p).potions$somnia();
+				PotionVariant v = PotionVariant.fromStackAmount(stack.getAmount());
+				if (!p.world.isClientSide) ((ISomnia) p).potions$somnia(v);
 				if (p.isPlayerSleeping() && p instanceof ISomniaSync s) s.potions$syncSleep();
 			}
 		}

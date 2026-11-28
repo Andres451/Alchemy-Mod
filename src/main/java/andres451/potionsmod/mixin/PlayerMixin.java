@@ -1,5 +1,6 @@
 package andres451.potionsmod.mixin;
 
+import andres451.potionsmod.effect.SomniaHelper;
 import com.mojang.nbt.tags.CompoundTag;
 import net.minecraft.core.util.helper.DyeColor;
 import andres451.potionsmod.PotionVariant;
@@ -66,6 +67,11 @@ public abstract class PlayerMixin {
 			self.acidPostExitDrainTicksLeft = 0;
 			ci.cancel();
 		}
+	}
+
+	@Inject(method = "hurt", at = @At("HEAD"), cancellable = true)
+	private void somniaImmunity(Entity attacker, int damage, DamageType type, CallbackInfoReturnable<Boolean> cir) {
+		if (SomniaHelper.isImmune((Player) (Object) this)) cir.setReturnValue(false);
 	}
 
 	@Inject(method = "canBreatheUnderwater", at = @At("HEAD"), cancellable = true)

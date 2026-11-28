@@ -54,7 +54,6 @@ public class VinesHelper {
 			Field f = Class.forName(className).getField(name);
 			return f.get(null);
 		} catch (Exception e) {
-			PotionsMod.LOGGER.warn("Vines: {}.{} not found", className, name);
 			return null;
 		}
 	}
@@ -109,7 +108,6 @@ public class VinesHelper {
 			for (Field f : Class.forName(AETHER_ITEMS).getFields()) {
 				if (f.getName().startsWith("TOOL_") && f.get(null) instanceof Item item) {
 					aetherTools.add(item);
-					PotionsMod.LOGGER.info("Potions.Vines: Aether tool {}", f.getName());
 				}
 			}
 		} catch (Exception e) {

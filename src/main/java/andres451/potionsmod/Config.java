@@ -55,6 +55,9 @@ public final class Config {
 
 	// SOMNIA
 	public static int SOMNIA_DURATION;
+	public static int SOMNIA_CAPSULE_RADIUS;
+	public static int SOMNIA_CAPSULE_HEIGHT;
+	public static double SOMNIA_DENSE_EXPLOSION_POWER;
 
 	// REACH
 	public static int REACH_DURATION;
@@ -132,7 +135,10 @@ public final class Config {
 			.addEntry("portal_dimensions", 9);
 
 		t.addCategory("Somnia")
-			.addEntry("duration", 3);
+			.addEntry("duration", 3)
+			.addEntry("diluted_capsule_radius", 1)
+			.addEntry("diluted_capsule_height", 2)
+			.addEntry("dense_explosion_power", 5.0);
 
 		t.addCategory("Reach")
 			.addEntry("duration", 60)
@@ -203,6 +209,9 @@ public final class Config {
 		INVENTORY_PORTAL_DIMS = CFG.getInt("Inventory.portal_dimensions");
 
 		SOMNIA_DURATION = secs("Somnia.duration");
+		SOMNIA_CAPSULE_RADIUS = CFG.getInt("Somnia.diluted_capsule_radius");
+		SOMNIA_CAPSULE_HEIGHT = CFG.getInt("Somnia.diluted_capsule_height");
+		SOMNIA_DENSE_EXPLOSION_POWER = CFG.getDouble("Somnia.dense_explosion_power");
 
 		REACH_DURATION = secs("Reach.duration");
 		REACH_MULTIPLIER = flt("Reach.multiplier");
