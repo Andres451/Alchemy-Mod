@@ -1,6 +1,6 @@
 package andres451.potionsmod.mixin.invisibility;
 
-import andres451.potionsmod.registry.ModEffects;
+import andres451.potionsmod.effect.LapsusHelper;
 import net.minecraft.core.entity.Entity;
 import net.minecraft.core.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
@@ -17,7 +17,7 @@ public class MobZephyrMixinInvisible {
 
 	@Inject(method = "updateAI", at = @At("HEAD"))
 	private void potions$dropInvisible(CallbackInfo ci) {
-		if (targetedEntity instanceof Player p && ModEffects.has(p, ModEffects.INVISIBLE)) {
+		if (targetedEntity instanceof Player p && LapsusHelper.hidesFrom(p, (Entity) (Object) this)) {
 			targetedEntity = null;
 		}
 	}

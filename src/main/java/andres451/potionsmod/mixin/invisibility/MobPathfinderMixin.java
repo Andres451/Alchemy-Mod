@@ -1,6 +1,6 @@
 package andres451.potionsmod.mixin.invisibility;
 
-import andres451.potionsmod.registry.ModEffects;
+import andres451.potionsmod.effect.LapsusHelper;
 import net.minecraft.core.entity.Entity;
 import net.minecraft.core.entity.MobPathfinder;
 import net.minecraft.core.entity.player.Player;
@@ -18,7 +18,7 @@ public abstract class MobPathfinderMixin {
 
 	@Inject(method = "updateAI", at = @At("HEAD"))
 	private void dropInvisibleTarget(CallbackInfo ci) {
-		if (target instanceof Player && ModEffects.has((Player) target, ModEffects.INVISIBLE)) {
+		if (target instanceof Player p && LapsusHelper.hidesFrom(p, (Entity) (Object) this)) {
 			target = null;
 			pathToEntity = null;
 		}

@@ -33,7 +33,7 @@ public class PotionEffects {
 			case "yellow":  ModEffects.give(player, RESISTANCE, RESISTANCE_DURATION, 1, v); break;
 			case "orange":  ModEffects.give(player, SMALL, SMALL_DURATION, 1, v);break;
 			case "cyan":    ModEffects.give(player, NIGHT_VISION, NIGHT_VISION_DURATION, 1, v);break;
-			case "lime":    ModEffects.give(player, INVISIBLE, INVISIBLE_DURATION, 1, v);break;
+			case "lime":    ModEffects.give(player, INVISIBLE, LAPSUS_DURATION, 1, v);break;
 			case "skyblue": ModEffects.give(player, FLIGHT, FLIGHT_DURATION, 1, v);break;
 			case "magenta":
 				ModEffects.give(player, INVENTORY, INVENTORY_DURATION, 1, v);

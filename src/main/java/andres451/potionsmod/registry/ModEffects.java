@@ -60,7 +60,7 @@ public class ModEffects {
 	public static final Effect RESISTANCE = simple("resistance", RESISTANCE_DURATION);
 	public static final Effect SMALL = simple("small", SMALL_DURATION);
 	public static final Effect NIGHT_VISION = simple("night_vision", NIGHT_VISION_DURATION);
-	public static final Effect INVISIBLE = simple("invisible", INVISIBLE_DURATION);
+	public static final Effect INVISIBLE = simple("invisible", LAPSUS_DURATION);
 
 	public static final Effect FLIGHT = new Effect(
 		"effect." + MOD_ID + ".flight", MOD_ID + ":flight",

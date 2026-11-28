@@ -40,7 +40,8 @@ public final class Config {
 	public static int SMALL_DURATION;
 
 	// LAPSUS
-	public static int INVISIBLE_DURATION;
+	public static int LAPSUS_DURATION;
+	public static double LAPSUS_NORMAL_RANGE, LAPSUS_DILUTED_RANGE, LAPSUS_DENSE_RANGE;
 
 	// FLIGHT
 	public static int FLIGHT_DURATION;
@@ -114,7 +115,10 @@ public final class Config {
 			.addEntry("duration", 120);
 
 		t.addCategory("Lapsus")
-			.addEntry("duration", 15);
+			.addEntry("duration", 15)
+			.addEntry("normal_detection_range", 3.0)
+			.addEntry("diluted_detection_range", 8.0)
+			.addEntry("dense_detection_range", 0.0);
 
 		t.addCategory("Flight")
 			.addEntry("duration", 60)
@@ -184,7 +188,10 @@ public final class Config {
 
 		SMALL_DURATION = secs("Size.duration");
 
-		INVISIBLE_DURATION = secs("Lapsus.duration");
+		LAPSUS_DURATION = secs("Lapsus.duration");
+		LAPSUS_NORMAL_RANGE = CFG.getDouble("Lapsus.normal_detection_range");
+		LAPSUS_DILUTED_RANGE = CFG.getDouble("Lapsus.diluted_detection_range");
+		LAPSUS_DENSE_RANGE = CFG.getDouble("Lapsus.dense_detection_range");
 
 		FLIGHT_DURATION = secs("Flight.duration");
 		FLIGHT_SPEED = flt("Flight.speed");

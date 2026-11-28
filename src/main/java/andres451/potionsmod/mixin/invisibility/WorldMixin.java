@@ -1,7 +1,7 @@
 package andres451.potionsmod.mixin.invisibility;
 
 import andres451.potionsmod.compat.AetherCompat;
-import andres451.potionsmod.registry.ModEffects;
+import andres451.potionsmod.effect.LapsusHelper;
 import net.minecraft.core.entity.Entity;
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.world.World;
@@ -16,7 +16,7 @@ public abstract class WorldMixin {
 	private void ignoreInvisible(Entity entity, double radius, CallbackInfoReturnable<Player> cir) {
 		if (AetherCompat.isBoss(entity)) return;
 		Player found = cir.getReturnValue();
-		if (radius >= 0 && found != null && ModEffects.has(found, ModEffects.INVISIBLE)) {
+		if (radius >= 0 && found != null && LapsusHelper.hidesFrom(found, entity)) {
 			cir.setReturnValue(null);
 		}
 	}
