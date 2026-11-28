@@ -49,6 +49,7 @@ public final class Config {
 
 	// INVENTORY
 	public static int INVENTORY_DURATION;
+	public static double INVENTORY_DENSE_RADIUS;
 
 	// SOMNIA
 	public static int SOMNIA_DURATION;
@@ -122,7 +123,8 @@ public final class Config {
 			.addEntry("down_speed", -0.3);
 
 		t.addCategory("Inventory")
-			.addEntry("duration", 3);
+			.addEntry("duration", 3)
+			.addEntry("dense_radius", 8.0);
 
 		t.addCategory("Somnia")
 			.addEntry("duration", 3);
@@ -189,6 +191,8 @@ public final class Config {
 		FLIGHT_DOWN_SPEED = CFG.getDouble("Flight.down_speed");
 
 		INVENTORY_DURATION = secs("Inventory.duration");
+		INVENTORY_DENSE_RADIUS = CFG.getDouble("Inventory.dense_radius");
+
 		SOMNIA_DURATION = secs("Somnia.duration");
 
 		REACH_DURATION = secs("Reach.duration");

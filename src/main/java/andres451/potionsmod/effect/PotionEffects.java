@@ -5,6 +5,7 @@ import andres451.potionsmod.d_interface.IDimensionHop;
 import andres451.potionsmod.d_interface.ISomnia;
 import andres451.potionsmod.d_interface.ITeleportSync;
 import andres451.potionsmod.registry.ModEffects;
+import net.minecraft.core.entity.EntityItem;
 import net.minecraft.core.entity.player.Player;
 
 import static andres451.potionsmod.Config.*;
@@ -16,6 +17,7 @@ import net.minecraft.core.world.World;
 import net.minecraft.core.world.chunk.provider.ChunkProvider;
 import net.minecraft.core.world.pos.ChunkPos;
 import net.minecraft.core.world.pos.TilePos;
+import org.joml.primitives.AABBd;
 
 public class PotionEffects {
 	public static void apply(String color, Player player, PotionVariant v) {
@@ -29,7 +31,10 @@ public class PotionEffects {
 			case "cyan":    ModEffects.give(player, NIGHT_VISION, NIGHT_VISION_DURATION, 1, v);break;
 			case "lime":    ModEffects.give(player, INVISIBLE, INVISIBLE_DURATION, 1, v);break;
 			case "skyblue": ModEffects.give(player, FLIGHT, FLIGHT_DURATION, 1, v);break;
-			case "magenta": ModEffects.give(player, INVENTORY, INVENTORY_DURATION, 1, v);break;
+			case "magenta":
+				ModEffects.give(player, INVENTORY, INVENTORY_DURATION, 1, v);
+				if (v == PotionVariant.DENSE) sendNearbyItemsToSpawn(player);
+				break;
 			case "pink":    ModEffects.give(player, SOMNIA, SOMNIA_DURATION, 1, v); break;
 			case "lightmagenta": ModEffects.give(player, REACH, REACH_DURATION, 1, v); break;
 			case "lightcyan": ModEffects.give(player, VINES, VINES_DURATION, 1, v); break;
@@ -135,12 +140,7 @@ public class PotionEffects {
 
 	private static void startPopping(Player p, PotionVariant v) {
 		if (POPPING_ORIGIN.containsKey(p)) return;
-		int bedDim = ((ISomnia) p).potions$getBedlessDim();
-		int dim = bedDim >= 0 ? bedDim : 0;
-		TilePos sp = p.getPlayerSpawnPoint();
-		Hop h = (bedDim >= 0 && sp != null) ? new Hop(dim, 0, sp.x + 0.5, sp.y + 0.1, sp.z + 0.5)
-			: sp != null ? new Hop(dim, 1, sp.x, sp.y, sp.z)
-			: new Hop(dim, 2, 0, 0, 0);
+		Hop h = spawnHop(p);
 
 		POPPING_ORIGIN.put(p, new double[]{p.x, p.y, p.z, p.yRot, p.xRot, p.dimension});
 		if (!travel(p, h)) { POPPING_ORIGIN.remove(p); return; }
@@ -156,5 +156,35 @@ public class PotionEffects {
 		travel(p, new Hop((int) o[5], 0, o[0], o[1], o[2]));
 		p.fallDistance = 0.0F;
 		p.world.playSoundAtEntity(null, p, REPOSITION_SOUND, 1.0F, 1.0F);
+	}
+
+	private static Hop spawnHop(Player p) {
+		int bedDim = ((ISomnia) p).potions$getBedlessDim();
+		int dim = bedDim >= 0 ? bedDim : 0;
+		TilePos sp = p.getPlayerSpawnPoint();
+		return (bedDim >= 0 && sp != null) ? new Hop(dim, 0, sp.x + 0.5, sp.y + 0.1, sp.z + 0.5)
+			: sp != null ? new Hop(dim, 1, sp.x, sp.y, sp.z)
+			: new Hop(dim, 2, 0, 0, 0);
+	}
+
+	private static void sendNearbyItemsToSpawn(Player p) {
+		World w = p.world;
+		if (w.isClientSide) return;
+
+		Hop h = spawnHop(p);
+		double[] dest = destination(w, h);
+
+		double r = INVENTORY_DENSE_RADIUS;
+		AABBd box = new AABBd(p.x, p.y, p.z, p.x, p.y, p.z);
+		MathHelper.aabbGrow(box, r, r, r, box);
+
+		int moved = 0;
+		for (EntityItem e : w.getEntitiesWithinAABB(EntityItem.class, box)) {
+			if (e.removed || e.distanceTo(p.x, p.y, p.z) > r) continue;
+			e.setPos(dest[0], dest[1], dest[2]);
+			e.xd = 0; e.yd = 0; e.zd = 0;
+			moved++;
+		}
+		if (moved > 0) w.playSoundAtEntity(null, p, REPOSITION_SOUND, 0.7F, 1.4F);
 	}
 }
