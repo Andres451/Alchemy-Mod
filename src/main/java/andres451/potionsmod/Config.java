@@ -33,9 +33,9 @@ public final class Config {
 	public static double INCOMING_DAMAGE_MULTIPLIER;
 
 	// VISION
-	public static int NIGHT_VISION_DURATION;
-	public static float NIGHT_VISION_GAMMA;
-
+	public static int VISION_DURATION;
+	public static float VISION_GAMMA;
+	public static double VISION_DENSE_ENTITY_RADIUS, VISION_DILUTED_DISTANCE;
 	// SIZE
 	public static int SMALL_DURATION;
 
@@ -112,7 +112,9 @@ public final class Config {
 
 		t.addCategory("Vision")
 			.addEntry("duration", 180)
-			.addEntry("gamma", 3.0);
+			.addEntry("gamma", 3.0)
+			.addEntry("dense_entity_radius", 24.0)
+			.addEntry("diluted_view_distance", 12.0);
 
 		t.addCategory("Size")
 			.addEntry("duration", 120);
@@ -189,8 +191,10 @@ public final class Config {
 		RESISTANCE_DURATION = secs("Defense.duration");
 		INCOMING_DAMAGE_MULTIPLIER = CFG.getDouble("Defense.incoming_damage_multiplier");
 
-		NIGHT_VISION_DURATION = secs("Vision.duration");
-		NIGHT_VISION_GAMMA = flt("Vision.gamma");
+		VISION_DURATION = secs("Vision.duration");
+		VISION_GAMMA = flt("Vision.gamma");
+		VISION_DENSE_ENTITY_RADIUS = CFG.getDouble("Vision.dense_entity_radius");
+		VISION_DILUTED_DISTANCE = CFG.getDouble("Vision.diluted_view_distance");
 
 		SMALL_DURATION = secs("Size.duration");
 

@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import andres451.potionsmod.PotionVariant;
 import andres451.potionsmod.PotionsMod;
 import andres451.potionsmod.registry.ModEffects;
 import net.fabricmc.loader.api.FabricLoader;
@@ -44,9 +45,22 @@ public class VinesHelper {
 	private static final Set<Item> aetherTools = new HashSet<>();
 	private static final Set<Item> universalAxes = new HashSet<>();
 	private static final Set<Item> universalPickaxes = new HashSet<>();
+	private static final Set<Block<?>> stones = new HashSet<>();
+	private static final String STONE_FAMILY = "stone";
+	private static final String[] AETHER_STONES = {"HOLYSTONE", "COBBLE_HOLYSTONE"};
 
 	private static void ore(String family, Block<?>... blocks) {
 		for (Block<?> b : blocks) if (b != null) oreFamily.put(b, family);
+	}
+
+	private static void stone(Block<?>... blocks) {
+		for (Block<?> b : blocks) if (b != null) stones.add(b);
+	}
+
+	private static String familyOf(Block<?> b, boolean dense) {
+		String f = oreFamily.get(b);
+		if (f != null) return f;
+		return dense && stones.contains(b) ? STONE_FAMILY : null;
 	}
 
 	private static Object field(String className, String name) {
@@ -93,6 +107,8 @@ public class VinesHelper {
 			Blocks.ORE_DIAMOND_GRANITE, Blocks.ORE_DIAMOND_PERMAFROST);
 		ore("nethercoal", Blocks.ORE_NETHERCOAL_NETHERRACK, Blocks.ORE_NETHERCOAL_BASALT,
 			Blocks.ORE_NETHERCOAL_GLOOMSTONE);
+		stone(Blocks.STONE, Blocks.BASALT, Blocks.LIMESTONE, Blocks.GRANITE, Blocks.PERMAFROST,
+			Blocks.NETHERRACK, Blocks.GLOOMSTONE);
 
 		if (!FabricLoader.getInstance().isModLoaded("aether")) return;
 
@@ -100,6 +116,9 @@ public class VinesHelper {
 		aetherOre("aether_zanite", "ORE_ZANITE_HOLYSTONE", "ORE_ZANITE_COBBLE_HOLYSTONE");
 		aetherOre("aether_gravitite", "ORE_GRAVITITE_HOLYSTONE", "ORE_GRAVITITE_COBBLE_HOLYSTONE");
 
+		for (String name : AETHER_STONES) {
+			if (field(AETHER_BLOCKS, name) instanceof Block<?> b) { stones.add(b); aetherBlocks.add(b); }
+		}
 		for (String name : AETHER_LOGS) {
 			if (field(AETHER_BLOCKS, name) instanceof Block<?> b) aetherBlocks.add(b);
 		}
@@ -137,22 +156,25 @@ public class VinesHelper {
 		if (world.isClientSide || player.isSneaking() || !ModEffects.has(player, ModEffects.VINES)) return false;
 		if (!ready) init();
 
+		PotionVariant variant = ModEffects.variantOf(player, ModEffects.VINES);
+		boolean dense = variant == PotionVariant.DENSE;
 		boolean aetherBlock = aetherBlocks.contains(block);
 		ItemStack held = player.getCurrentEquippedItem();
 
 		if (block.getLogic() instanceof BlockLogicLog) {
+			if (variant == PotionVariant.DILUTED) return false;
 			if (!toolAllowed(held, aetherBlock, true)) return false;
 			if (aetherBlock && !player.canHarvestBlock(block)) return false;
 			return new TreecapitatorHelper(world, origin.x(), origin.y(), origin.z(), player).chopTree();
 		}
 
-		String family = oreFamily.get(block);
+		String family = familyOf(block, dense);
 		if (family == null) return false;
 		if (!toolAllowed(held, aetherBlock, false)) return false;
 		if (!player.canHarvestBlock(block)) return false;
 
 		int max = ModEffects.scaleCount(VINES_MAX_BLOCKS, ModEffects.strength(player, ModEffects.VINES));
-		breakOres(world, player, family, findVein(world, family, origin, max));
+		breakOres(world, player, family, dense, findVein(world, family, dense, origin, max));
 		return false;
 	}
 
@@ -160,8 +182,7 @@ public class VinesHelper {
 		return ((long) x & 0x3FFFFFF) << 38 | ((long) z & 0x3FFFFFF) << 12 | (y & 0xFFF);
 	}
 
-	// BFS OVER 6 FACES
-	private static List<TilePos> findVein(World world, String family, TilePosc origin, int max) {
+	private static List<TilePos> findVein(World world, String family, boolean dense, TilePosc origin, int max) {
 		List<TilePos> found = new ArrayList<>();
 		Set<Long> seen = new HashSet<>();
 		ArrayDeque<TilePos> queue = new ArrayDeque<>();
@@ -173,7 +194,7 @@ public class VinesHelper {
 				int nx = p.x + f[0], ny = p.y + f[1], nz = p.z + f[2];
 				if (!seen.add(key(nx, ny, nz))) continue;
 				TilePos n = new TilePos(nx, ny, nz);
-				if (!family.equals(oreFamily.get(world.getBlockType(n)))) continue;
+				if (!family.equals(familyOf(world.getBlockType(n), dense))) continue;
 				found.add(n);
 				queue.add(n);
 				if (found.size() >= max) break;
@@ -182,11 +203,11 @@ public class VinesHelper {
 		return found;
 	}
 
-	private static void breakOres(World world, Player player, String family, List<TilePos> vein) {
+	private static void breakOres(World world, Player player, String family, boolean dense, List<TilePos> vein) {
 		int i = 0;
 		for (TilePos p : vein) {
 			Block<?> b = world.getBlockType(p);
-			if (!family.equals(oreFamily.get(b)) || !player.canHarvestBlock(b)) break;
+			if (!family.equals(familyOf(b, dense)) || !player.canHarvestBlock(b)) break;
 			int data = world.getBlockData(p);
 
 			if (i++ % SOUND_EVERY == 0) world.playBlockEvent(p, 2001, b.id());

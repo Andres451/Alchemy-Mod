@@ -59,7 +59,7 @@ public class ModEffects {
 	public static final Effect DIG_SPEED = simple("dig_speed", DIG_SPEED_DURATION);
 	public static final Effect RESISTANCE = simple("resistance", RESISTANCE_DURATION);
 	public static final Effect SMALL = simple("small", SMALL_DURATION);
-	public static final Effect NIGHT_VISION = simple("night_vision", NIGHT_VISION_DURATION);
+	public static final Effect NIGHT_VISION = simple("night_vision", VISION_DURATION);
 	public static final Effect INVISIBLE = simple("invisible", LAPSUS_DURATION);
 
 	public static final Effect FLIGHT = new Effect(
