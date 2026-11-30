@@ -36,6 +36,7 @@ public final class Config {
 	public static int VISION_DURATION;
 	public static float VISION_GAMMA;
 	public static double VISION_DENSE_ENTITY_RADIUS, VISION_DILUTED_DISTANCE;
+
 	// SIZE
 	public static int SMALL_DURATION;
 
