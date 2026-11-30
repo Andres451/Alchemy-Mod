@@ -113,7 +113,7 @@ public final class Config {
 		t.addCategory("Vision")
 			.addEntry("duration", 180)
 			.addEntry("gamma", 3.0)
-			.addEntry("dense_entity_radius", 24.0)
+			.addEntry("dense_entity_radius", 64.0)
 			.addEntry("diluted_view_distance", 12.0);
 
 		t.addCategory("Size")

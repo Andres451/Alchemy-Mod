@@ -31,6 +31,9 @@ public final class Constants {
 	public static final int FARM_CHAIN_STEP_TICKS  = 3;
 	public static final int FARM_BONEMEAL_INTERVAL = 3;
 
+	// VISION
+	public static final float VISION_GLOW_R = 0.2F, VISION_GLOW_G = 1.0F, VISION_GLOW_B = 0.6F, VISION_GLOW_A = 0.30F, VISION_GLOW_SPREAD = 0.04F;
+
 	// MOD COMPAT
 	public static final String STARDEW_BLOCKS = "luke.stardew.blocks.StardewBlocks";
 	public static final String AETHER_BLOCKS  = "teamport.aether.block.AetherBlocks";
