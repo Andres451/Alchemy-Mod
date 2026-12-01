@@ -12,9 +12,9 @@ import turniplabs.halplibe.helper.creativeInventory.CreativeInventoryPlacement;
 public class ModItems {
 	public static final String[] JAR_COLORS = {
 		"red", "green", "blue", "cyan", "lime", "orange",
-		"purple", "skyblue", "white", "yellow", "magenta",
-		"pink", "lightmagenta", "black", "ultramarine",
-		"chartreuse", "lightcyan", "bronze", "brown"
+		"purple", "skyblue", "yellow", "magenta", "pink",
+		"lightmagenta", "black", "ultramarine", "chartreuse",
+		"lightcyan", "bronze", "brown", "white"
 	};
 	private static final int BASE_ID = 17007;
 

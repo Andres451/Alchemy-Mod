@@ -139,7 +139,7 @@ public final class Config {
 		t.addCategory("Inventory")
 			.addEntry("duration", 3)
 			.addEntry("dense_radius", 8.0)
-			.addEntry("portal_dimensions", 9);
+			.addEntry("portal_dimensions","number of game dimensions", 9);
 
 		t.addCategory("Somnia")
 			.addEntry("duration", 3)
@@ -175,7 +175,7 @@ public final class Config {
 
 		t.addCategory("Mortality")
 			.addEntry("duration", 60)
-			.addEntry("loot_chance", 0.002);
+			.addEntry("loot_chance","0.002 is 2% per labyrinth chest", 0.002);
 
 		t.addCategory("Variants")
 			.addEntry("diluted_duration_factor", 2.0)
