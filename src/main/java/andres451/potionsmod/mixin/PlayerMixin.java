@@ -1,5 +1,6 @@
 package andres451.potionsmod.mixin;
 
+import andres451.potionsmod.effect.MortalityHelper;
 import andres451.potionsmod.effect.SomniaHelper;
 import com.mojang.nbt.tags.CompoundTag;
 import net.minecraft.core.util.helper.DyeColor;
@@ -71,12 +72,12 @@ public abstract class PlayerMixin {
 
 	@Inject(method = "hurt", at = @At("HEAD"), cancellable = true)
 	private void somniaImmunity(Entity attacker, int damage, DamageType type, CallbackInfoReturnable<Boolean> cir) {
-		if (SomniaHelper.isImmune((Player) (Object) this)) cir.setReturnValue(false);
+		if (SomniaHelper.isImmune((Player) (Object) this) || MortalityHelper.isImmune((Player) (Object) this)) cir.setReturnValue(false);
 	}
 
 	@Inject(method = "canBreatheUnderwater", at = @At("HEAD"), cancellable = true)
 	private void waterBreathing(CallbackInfoReturnable<Boolean> cir) {
-		if (ModEffects.has((Player) (Object) this, ModEffects.RESISTANCE)) {
+		if (ModEffects.has((Player) (Object) this, ModEffects.RESISTANCE) || MortalityHelper.isImmune((Player) (Object) this)) {
 			cir.setReturnValue(true);
 		}
 	}

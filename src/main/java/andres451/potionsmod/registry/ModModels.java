@@ -64,6 +64,7 @@ public class ModModels {
 		addEffectRenderer(ModEffects.POPPING, "popping.png");
 		addEffectRenderer(ModEffects.VINES, "vines.png");
 		addEffectRenderer(ModEffects.FARM, "farm.png");
+		addEffectRenderer(ModEffects.MORTALITY, "mortality.png");
 	}
 
 	private static void addEffectRenderer(Effect effect, String iconFile) {

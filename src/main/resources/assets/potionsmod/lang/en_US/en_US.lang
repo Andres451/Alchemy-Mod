@@ -54,6 +54,7 @@ effect.potionsmod.astral.name=Astral
 effect.potionsmod.popping.name=Recall
 effect.potionsmod.vines.name=Veins
 effect.potionsmod.farm.name=Farm
+effect.potionsmod.mortality.name=Mortality
 
 potionsmod.gui.alchemy_table.title=Alchemy Table
 container.potionsmod.alchemy_table.name=Alchemy Table

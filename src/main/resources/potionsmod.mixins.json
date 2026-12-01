@@ -17,7 +17,8 @@
     "invisibility.PlayerUtilMixinInvisible",
     "invisibility.MobMonsterAetherMixinInvisible",
     "invisibility.MobPathfinderAccessor",
-    "invisibility.MobZephyrMixinInvisible"
+    "invisibility.MobZephyrMixinInvisible",
+    "loot.WorldFeatureLabyrinthMixin"
   ],
   "client": [
     "invisibility.EntityRendererDispatcherMixin",

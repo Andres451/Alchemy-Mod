@@ -83,6 +83,7 @@ public final class Config {
 
 	// MORTALITY
 	public static int MORTALITY_DURATION;
+	public static double MORTALITY_LOOT_CHANCE;
 
 	// VARIANTS
 	public static double DILUTED_DURATION_FACTOR, DILUTED_STRENGTH_FACTOR;
@@ -172,6 +173,10 @@ public final class Config {
 			.addEntry("max_blocks", 128)
 			.addEntry("bonemeal_radius", 1);
 
+		t.addCategory("Mortality")
+			.addEntry("duration", 60)
+			.addEntry("loot_chance", 0.002);
+
 		t.addCategory("Variants")
 			.addEntry("diluted_duration_factor", 2.0)
 			.addEntry("diluted_strength_factor", 0.5)
@@ -242,6 +247,9 @@ public final class Config {
 		FARM_DURATION = secs("Farm.duration");
 		FARM_MAX_BLOCKS = CFG.getInt("Farm.max_blocks");
 		FARM_BONEMEAL_RADIUS = CFG.getInt("Farm.bonemeal_radius");
+
+		MORTALITY_DURATION = secs("Mortality.duration");
+		MORTALITY_LOOT_CHANCE = CFG.getDouble("Mortality.loot_chance");
 
 		DILUTED_DURATION_FACTOR = CFG.getDouble("Variants.diluted_duration_factor");
 		DILUTED_STRENGTH_FACTOR = CFG.getDouble("Variants.diluted_strength_factor");

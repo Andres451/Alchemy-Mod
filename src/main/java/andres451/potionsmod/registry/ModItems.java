@@ -14,7 +14,7 @@ public class ModItems {
 		"red", "green", "blue", "cyan", "lime", "orange",
 		"purple", "skyblue", "white", "yellow", "magenta",
 		"pink", "lightmagenta", "black", "ultramarine",
-		"chartreuse", "lightcyan", "bronze"
+		"chartreuse", "lightcyan", "bronze", "brown"
 	};
 	private static final int BASE_ID = 17007;
 

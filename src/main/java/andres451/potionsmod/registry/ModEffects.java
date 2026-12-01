@@ -10,6 +10,7 @@ import andres451.potionsmod.PotionVariant;
 import andres451.potionsmod.effect.FarmHelper;
 import andres451.potionsmod.d_interface.ISomnia;
 import andres451.potionsmod.d_interface.ISomniaSync;
+import andres451.potionsmod.effect.MortalityHelper;
 import andres451.potionsmod.effect.PotionEffects;
 import net.minecraft.core.entity.player.Player;
 import sunsetsatellite.catalyst.effects.api.effect.Effect;
@@ -142,10 +143,38 @@ public class ModEffects {
 		}
 	}.setDefaultDuration(FARM_DURATION);
 
+	public static final Effect MORTALITY = new Effect(
+		"effect." + MOD_ID + ".mortality", MOD_ID + ":mortality",
+		Collections.emptyList(), EffectTimeType.RESET, MAX_STACK
+	) {
+		@Override
+		public <T> void tick(EffectStack stack, EffectContainer<T> container) {
+			if (container.getParent() instanceof Player p
+				&& PotionVariant.fromStackAmount(stack.getAmount()) == PotionVariant.DILUTED) {
+				MortalityHelper.ghostFlightTick(p);
+			}
+		}
+
+		@Override
+		public <T> void expired(EffectStack stack, EffectContainer<T> container) {
+			if (container.getParent() instanceof Player p) {
+				MortalityHelper.endGhost(p);
+				if (!p.world.isClientSide) {
+					MortalityHelper.goHardcore(p);
+				}
+			}
+		}
+
+		@Override
+		public <T> void removed(EffectStack stack, EffectContainer<T> container) {
+			if (container.getParent() instanceof Player p) MortalityHelper.endGhost(p);
+		}
+	}.setDefaultDuration(MORTALITY_DURATION);
+
 	public static final Effect[] ALL = {
 		REGEN, SPEED, DAMAGE_BOOST, DIG_SPEED, RESISTANCE, SMALL,
 		FLIGHT, NIGHT_VISION, INVISIBLE, INVENTORY, SOMNIA, REACH,
-		REPOSITION, ASTRAL, POPPING, VINES, FARM };
+		REPOSITION, ASTRAL, POPPING, VINES, FARM, MORTALITY };
 
 	public static void init() {
 		for (Effect e : ALL) {

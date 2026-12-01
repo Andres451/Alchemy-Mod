@@ -48,6 +48,7 @@ public class PotionEffects {
 			case "ultramarine": startAstral(player, v); break;
 			case "black": startReposition(player, v); break;
 			case "chartreuse": startPopping(player, v); break;
+			case "brown": startMortality(player, v); break;
 			case "white":
 				POPPING_ORIGIN.remove(player);
 				ModEffects.clear(player);
@@ -345,5 +346,27 @@ public class PotionEffects {
 	private static void forgetPortal(java.util.UUID id, int dim) {
 		java.util.Map<Integer, int[]> m = PORTALS.get(id);
 		if (m != null) m.remove(dim);
+	}
+
+	// MORTALITY
+
+	private static void startMortality(Player p, PotionVariant v) {
+		ModEffects.give(p, MORTALITY, MORTALITY_DURATION, 1, v);
+		if (v == PotionVariant.DENSE) {
+			int ticks = Math.max(1, (int) Math.round(MORTALITY_DURATION * v.duration()));
+			ModEffects.give(p, DAMAGE_BOOST, ticks, 1, PotionVariant.NORMAL);
+			ModEffects.give(p, SPEED, ticks, 1, PotionVariant.NORMAL);
+		}
+	}
+
+	static void ejectFromWalls(Player p) {
+		World w = p.world;
+		int x = MathHelper.floor(p.x), z = MathHelper.floor(p.z), py = MathHelper.floor(p.bb.minY);
+		int y = findStandingY(w, x, py, z);
+		if (y == Integer.MIN_VALUE) y = w.findTopSolidBlock(x, z);
+		if (y <= 0) return;
+		p.moveTo(x + 0.5, y + 0.1, z + 0.5, p.yRot, p.xRot);
+		if (p instanceof ITeleportSync s) s.potions$syncTeleport();
+		p.fallDistance = 0.0F;
 	}
 }
