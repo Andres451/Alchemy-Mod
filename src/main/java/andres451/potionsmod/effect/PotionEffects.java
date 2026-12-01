@@ -7,6 +7,8 @@ import andres451.potionsmod.d_interface.ITeleportSync;
 import andres451.potionsmod.registry.ModEffects;
 import net.minecraft.core.block.Block;
 import net.minecraft.core.block.BlockLogicPortal;
+import net.minecraft.core.block.Blocks;
+import net.minecraft.core.block.material.Materials;
 import net.minecraft.core.entity.EntityItem;
 import net.minecraft.core.entity.player.Player;
 
@@ -57,9 +59,72 @@ public class PotionEffects {
 	// WARP
 
 	private static final java.util.Map<Player, double[]> REPOSITION_TARGETS = new java.util.WeakHashMap<>();
+	private static final int WARP_RANDOM_ATTEMPTS = 40;
+	private static final int WARP_RANDOM_VERTICAL = 40;
+	private static final String REPOSITION_SOUND = "potionsmod:teleport";
 
 	private static void startReposition(Player p, PotionVariant v) {
-		double range = REPOSITION_RANGE * v.strength();
+		double[] spot = v == PotionVariant.DILUTED ? randomSpot(p) : aimedSpot(p);
+		if (spot == null && v == PotionVariant.DILUTED) spot = randomAirSpot(p);
+		if (spot == null) {
+			return;
+		}
+		REPOSITION_TARGETS.put(p, new double[]{spot[0], spot[1], spot[2], p.dimension, v.ordinal()});
+		ModEffects.give(p, REPOSITION, WARP_DURATION, 1, v);
+	}
+
+	private static double[] randomSpot(Player p) {
+		World w = p.world;
+		double r = Math.max(1.0, WARP_DILUTED_RADIUS);
+		int py = MathHelper.floor(p.bb.minY);
+		for (int i = 0; i < WARP_RANDOM_ATTEMPTS; i++) {
+			double angle = Math.random() * Math.PI * 2.0;
+			double dist = Math.sqrt(Math.random()) * r;
+			int x = MathHelper.floor(p.x + Math.cos(angle) * dist);
+			int z = MathHelper.floor(p.z + Math.sin(angle) * dist);
+			if (!w.isBlockLoaded(x, py, z)) loadChunk(w, x, z);
+			int y = findStandingY(w, x, py, z);
+			if (y != Integer.MIN_VALUE) return new double[]{x + 0.5, y + 0.1, z + 0.5};
+		}
+		return null;
+	}
+
+	private static int findStandingY(World w, int x, int py, int z) {
+		for (int off = 0; off <= WARP_RANDOM_VERTICAL; off++) {
+			if (isStandable(w, x, py + off, z)) return py + off;
+			if (off > 0 && isStandable(w, x, py - off, z)) return py - off;
+		}
+		return Integer.MIN_VALUE;
+	}
+
+	private static boolean isStandable(World w, int x, int y, int z) {
+		if (y < 1) return false;
+		if (!w.isAirBlock(new TilePos(x, y, z)) || !w.isAirBlock(new TilePos(x, y + 1, z))) return false;
+		Block<?> floor = w.getBlockType(new TilePos(x, y - 1, z));
+		return floor != null && floor.isCubeShaped() && floor != Blocks.SPIKES
+			&& floor.getMaterial() != Materials.LAVA && floor.getMaterial() != Materials.WATER && floor.getMaterial() != Materials.ACID;
+	}
+
+	private static double[] randomAirSpot(Player p) {
+		World w = p.world;
+		double r = Math.max(1.0, WARP_DILUTED_RADIUS);
+		int y = MathHelper.floor(p.bb.minY);
+		for (int i = 0; i < WARP_RANDOM_ATTEMPTS; i++) {
+			double angle = Math.random() * Math.PI * 2.0;
+			double dist = Math.sqrt(Math.random()) * r;
+			int x = MathHelper.floor(p.x + Math.cos(angle) * dist);
+			int z = MathHelper.floor(p.z + Math.sin(angle) * dist);
+			if (!w.isBlockLoaded(x, y, z)) loadChunk(w, x, z);
+			if (w.isAirBlock(new TilePos(x, y, z)) && w.isAirBlock(new TilePos(x, y + 1, z))) {
+				return new double[]{x + 0.5, y, z + 0.5};
+			}
+		}
+		return null;
+	}
+
+	private static double[] aimedSpot(Player p) {
+		World w = p.world;
+		double range = WARP_RANGE;
 		HitResult hit = p.rayCast(range, 1.0F, false, false, true);
 		var look = p.getViewVector(1.0F);
 		double x, y, z;
@@ -74,18 +139,27 @@ public class PotionEffects {
 			z = hit.location.z() - look.z() * 0.6;
 		}
 		int bx = MathHelper.floor(x), by = MathHelper.floor(y), bz = MathHelper.floor(z);
-		if (!p.world.isAirBlock(new TilePos(bx, by, bz)) || !p.world.isAirBlock(new TilePos(bx, by + 1, bz))) {
-			by += 1;
+		if (hit == null) {
+			loadChunk(w, bx, bz);
+			by = aboveGround(w, bx, by, bz);
 		}
-		REPOSITION_TARGETS.put(p, new double[]{x, by, z, p.dimension});
-		ModEffects.give(p, REPOSITION, REPOSITION_DURATION, 1, v);
+		if (!w.isAirBlock(new TilePos(bx, by, bz)) || !w.isAirBlock(new TilePos(bx, by + 1, bz))) by += 1;
+		return new double[]{x, by, z};
 	}
 
-	private static final String REPOSITION_SOUND = "potionsmod:teleport";
+	private static int aboveGround(World w, int x, int y, int z) {
+		if (w.getWorldType().hasCeiling()) {
+			int found = findStandingY(w, x, y, z);
+			return found != Integer.MIN_VALUE ? found : y;
+		}
+		int top = w.findTopSolidBlock(x, z);
+		return y <= top ? top : y;
+	}
 
 	public static void finishReposition(Player p) {
 		double[] t = REPOSITION_TARGETS.remove(p);
 		if (t == null || (int) t[3] != p.dimension) return;
+		loadChunk(p.world, MathHelper.floor(t[0]), MathHelper.floor(t[2]));
 
 		p.world.playSoundAtEntity(null, p, REPOSITION_SOUND, 0.7F, 0.6F);
 
@@ -94,13 +168,16 @@ public class PotionEffects {
 		p.fallDistance = 0.0F;
 
 		p.world.playSoundAtEntity(null, p, REPOSITION_SOUND, 0.7F, 1.0F);
-	}
 
+		if ((int) t[4] == PotionVariant.DENSE.ordinal()) {
+			SomniaHelper.explodeSafely(p, (float) WARP_DENSE_EXPLOSION_POWER);
+			p.xd = p.yd = p.zd = 0.0;
+		}
+	}
 
 	// ASTRAL
 
 	private static void startAstral(Player p, PotionVariant v) {
-		if (ModEffects.has(p, ModEffects.ASTRAL) && ModEffects.variantOf(p, ModEffects.ASTRAL) == v) return;
 		ModEffects.give(p, ASTRAL, ASTRAL_DURATION, 1, v);
 	}
 

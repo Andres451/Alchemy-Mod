@@ -45,12 +45,12 @@ public final class SomniaHelper {
 		}
 	}
 
-	public static void explodeSafely(Player p) {
+	public static void explodeSafely(Player p, float power) {
 		World w = p.world;
 		if (w.isClientSide) return;
 		exploding = p;
 		try {
-			w.createExplosion(null, p.x, p.y, p.z, (float) SOMNIA_DENSE_EXPLOSION_POWER, true, false);
+			w.createExplosion(null, p.x, p.y, p.z, power, true, false);
 		} finally {
 			exploding = null;
 		}

@@ -17,6 +17,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.mojang.nbt.tags.CompoundTag;
 import net.minecraft.core.world.pos.TilePos;
 
+import static andres451.potionsmod.Config.SOMNIA_DENSE_EXPLOSION_POWER;
+
 @Mixin(value = Player.class, remap = false)
 public abstract class PlayerMixinSomnia implements ISomnia {
 
@@ -39,7 +41,7 @@ public abstract class PlayerMixinSomnia implements ISomnia {
 		potions$spawnDim = self.dimension;
 
 		if (v == PotionVariant.DENSE) {
-			SomniaHelper.explodeSafely(self);
+			SomniaHelper.explodeSafely(self, (float) SOMNIA_DENSE_EXPLOSION_POWER);
 			SomniaHelper.placeFloor(self.world, x, y, z);
 		}
 

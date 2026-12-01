@@ -111,7 +111,7 @@ public class ModEffects {
 				PotionEffects.finishReposition(p);
 			}
 		}
-	}.setDefaultDuration(REPOSITION_DURATION);
+	}.setDefaultDuration(WARP_DURATION);
 
 	public static final Effect ASTRAL = simple("astral", ASTRAL_DURATION);
 
@@ -143,9 +143,8 @@ public class ModEffects {
 	}.setDefaultDuration(FARM_DURATION);
 
 	public static final Effect[] ALL = {
-		REGEN, SPEED, DAMAGE_BOOST, DIG_SPEED,
-		RESISTANCE, SMALL, FLIGHT, NIGHT_VISION,
-		INVISIBLE, INVENTORY, SOMNIA, REACH,
+		REGEN, SPEED, DAMAGE_BOOST, DIG_SPEED, RESISTANCE, SMALL,
+		FLIGHT, NIGHT_VISION, INVISIBLE, INVENTORY, SOMNIA, REACH,
 		REPOSITION, ASTRAL, POPPING, VINES, FARM };
 
 	public static void init() {

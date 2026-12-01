@@ -65,8 +65,8 @@ public final class Config {
 	public static float REACH_MULTIPLIER;
 
 	// WARP
-	public static int REPOSITION_DURATION;
-	public static double REPOSITION_RANGE;
+	public static int WARP_DURATION;
+	public static double WARP_RANGE, WARP_DILUTED_RADIUS, WARP_DENSE_EXPLOSION_POWER;
 
 	// ASTRAL
 	public static int ASTRAL_DURATION;
@@ -80,6 +80,9 @@ public final class Config {
 
 	// FARM
 	public static int FARM_DURATION, FARM_MAX_BLOCKS, FARM_BONEMEAL_RADIUS;
+
+	// MORTALITY
+	public static int MORTALITY_DURATION;
 
 	// VARIANTS
 	public static double DILUTED_DURATION_FACTOR, DILUTED_STRENGTH_FACTOR;
@@ -149,7 +152,9 @@ public final class Config {
 
 		t.addCategory("Warp")
 			.addEntry("duration", 2)
-			.addEntry("range", 200.0);
+			.addEntry("range", 200.0)
+			.addEntry("diluted_random_radius", 200.0)
+			.addEntry("dense_explosion_power", 4.0);
 
 		t.addCategory("Astral")
 			.addEntry("duration", 30)
@@ -221,8 +226,10 @@ public final class Config {
 		REACH_DURATION = secs("Reach.duration");
 		REACH_MULTIPLIER = flt("Reach.multiplier");
 
-		REPOSITION_DURATION = secs("Warp.duration");
-		REPOSITION_RANGE = CFG.getDouble("Warp.range");
+		WARP_DURATION = secs("Warp.duration");
+		WARP_RANGE = CFG.getDouble("Warp.range");
+		WARP_DILUTED_RADIUS = CFG.getDouble("Warp.diluted_random_radius");
+		WARP_DENSE_EXPLOSION_POWER = CFG.getDouble("Warp.dense_explosion_power");
 
 		ASTRAL_DURATION = secs("Astral.duration");
 		ASTRAL_ACCEL = CFG.getDouble("Astral.accel");

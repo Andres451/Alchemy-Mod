@@ -1,13 +1,9 @@
 package andres451.potionsmod.effect;
 
 import java.lang.reflect.Field;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.WeakHashMap;
+import java.util.*;
 
+import andres451.potionsmod.PotionVariant;
 import andres451.potionsmod.PotionsMod;
 import andres451.potionsmod.registry.ModEffects;
 import net.fabricmc.loader.api.FabricLoader;
@@ -70,6 +66,7 @@ public class FarmHelper {
 	public static void onBreak(World world, Player player, Block<?> block, TilePosc origin) {
 		if (world == null || world.isClientSide || block == null) return;
 		if (!ModEffects.has(player, ModEffects.FARM) || !isCrop(block)) return;
+		if (ModEffects.variantOf(player, ModEffects.FARM) == PotionVariant.DILUTED) return;
 		Chain c = new Chain();
 		c.max = ModEffects.scaleCount(FARM_MAX_BLOCKS, ModEffects.strength(player, ModEffects.FARM));
 		c.block = block;
@@ -104,8 +101,48 @@ public class FarmHelper {
 		else c.layer = next;
 	}
 
+	private static final String[][] MOSSY_PAIRS = {
+		{"COBBLE_STONE", "COBBLE_STONE_MOSSY"},
+		{"STONE", "MOSS_STONE"},
+
+		{"COBBLE_BASALT", "COBBLE_BASALT_MOSSY"},
+		{"BASALT", "MOSS_BASALT"},
+
+		{"COBBLE_LIMESTONE", "COBBLE_LIMESTONE_MOSSY"},
+		{"LIMESTONE", "MOSS_LIMESTONE"},
+
+		{"COBBLE_GRANITE", "COBBLE_GRANITE_MOSSY"},
+		{"GRANITE", "MOSS_GRANITE"},
+
+		{"BRICK_STONE_POLISHED", "BRICK_STONE_POLISHED_MOSSY"},
+
+		{"LOG_OAK", "LOG_OAK_MOSSY"},
+	};
+
+	private static Map<Block<?>, Block<?>> mossy;
+
+	private static Block<?> blockByName(String name) {
+		try {
+			return Blocks.class.getField(name).get(null) instanceof Block<?> b ? b : null;
+		} catch (Exception e) {
+			return null;
+		}
+	}
+
+	private static Map<Block<?>, Block<?>> mossy() {
+		if (mossy == null) {
+			mossy = new HashMap<>();
+			for (String[] pair : MOSSY_PAIRS) {
+				Block<?> from = blockByName(pair[0]), to = blockByName(pair[1]);
+				if (from != null && to != null) mossy.put(from, to);
+			}
+		}
+		return mossy;
+	}
+
 	private static void bonemealUnder(World world, Player p) {
-		int radius = ModEffects.scale(FARM_BONEMEAL_RADIUS, ModEffects.strength(p, ModEffects.FARM));
+		boolean dense = ModEffects.variantOf(p, ModEffects.FARM) == PotionVariant.DENSE;
+		int radius = FARM_BONEMEAL_RADIUS;
 		int cx = MathHelper.floor(p.x), cz = MathHelper.floor(p.z);
 		int y0 = MathHelper.floor(p.y);
 		for (int dx = -radius; dx <= radius; dx++) {
@@ -113,6 +150,14 @@ public class FarmHelper {
 				for (int y = y0; y >= y0 - 2; y--) {
 					TilePos pos = new TilePos(cx + dx, y, cz + dz);
 					Block<?> b = world.getBlockType(pos);
+					if (dense) {
+						Block<?> moss = mossy().get(b);
+						if (moss != null) {
+							int data = world.getBlockData(pos);
+							if (world.setBlockTypeNotify(pos, moss)) world.setBlockData(pos, data);
+							continue;
+						}
+					}
 					if (b != null && b.getLogic() instanceof IBonemealable bm) {
 						ItemStack meal = new ItemStack(Items.DYE, 1, DyeColor.WHITE.itemMeta);
 						bm.onBonemealUsed(meal, p, world, pos, Side.TOP, 0.5, 0.5);
