@@ -1,5 +1,6 @@
 package andres451.potionsmod;
 
+import andres451.potionsmod.hud.ModHud;
 import andres451.potionsmod.registry.ModModels;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.EnvType;
@@ -21,5 +22,6 @@ public class PotionsModClient implements ClientModInitializer {
 
 	private void afterClientStart() {
 		MODELS.registerEffectRenderers();
+		ModHud.register();
 	}
 }

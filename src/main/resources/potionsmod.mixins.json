@@ -38,7 +38,9 @@
     "catalyst.EffectRendererManagerMixin",
     "render.MobRendererPlayerMixin",
     "vision.MobRendererGlowMixin",
-    "vision.WorldRendererMixinVision"
+    "vision.WorldRendererMixinVision",
+    "catalyst.EffectRendererManagerHudMixin",
+    "catalyst.TooltipElementMixin"
   ],
   "server": [
     "gui.PlayerServerMixinPotionsScreens",
