@@ -7,13 +7,23 @@ import andres451.potionsmod.PotionVariant;
 import andres451.potionsmod.registry.ModEffects;
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.player.gamemode.Gamemodes;
+import net.minecraft.core.world.World;
 
 public final class MortalityHelper {
 	private MortalityHelper() {}
 
+	private static final String THUNDER = "ambient.weather.thunder";
 	public static void goHardcore(Player p) {
 		if (p.getGamemode().hasPermaDeath()) return;
 		p.setGamemode(Gamemodes.HARDCORE);
+		hardcoreSound(p);
+	}
+
+	private static void hardcoreSound(Player p) {
+		World w = p.world;
+		w.playSoundAtEntity(null, p, THUNDER, 4.0F, 0.20F);
+		w.playSoundAtEntity(null, p, THUNDER, 4.0F, 0.35F);
+		w.playSoundAtEntity(null, p, THUNDER, 4.0F, 0.50F);
 	}
 
 	public static boolean isImmune(Player p) {
