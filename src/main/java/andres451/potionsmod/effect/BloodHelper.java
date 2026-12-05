@@ -114,7 +114,7 @@ public final class BloodHelper {
 		}
 
 		e.item.stackSize -= used;
-		p.world.playSoundAtEntity(p, e, "item.pickup", 1.0F, 4.0F);
+		p.world.playSoundAtEntity(p, e, "item.pickup", 1.0F, 0.2F);
 		if (e.item.stackSize <= 0) e.remove();
 	}
 }
