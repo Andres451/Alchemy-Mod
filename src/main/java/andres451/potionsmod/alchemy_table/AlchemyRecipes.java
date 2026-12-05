@@ -83,6 +83,7 @@ public class AlchemyRecipes {
 		Item popping = ModItems.jar("chartreuse");
 		Item vines = ModItems.jar("lightcyan");
 		Item farm = ModItems.jar("bronze");
+		Item blood = ModItems.jar("crimson");
 
 		Ingredient boneMeal = meta(Items.DYE, DyeColor.WHITE.itemMeta);
 		Ingredient lapis = meta(Items.DYE, DyeColor.BLUE.itemMeta);
@@ -114,6 +115,8 @@ public class AlchemyRecipes {
 		pair(any(Blocks.DEADBUSH), size, mining, farm, acid);
 		pair(any(Items.FEATHER_CHICKEN), lapsus, resistance, popping, acid);
 		pair(any(Blocks.SOUL_CATCHER), flying, vision, astral, acid);
+
+		pair(any(Blocks.FLOWER_RED), size, popping, blood, water);
 
 		Ingredient greenDye = meta(Items.DYE, DyeColor.GREEN.itemMeta);
 		Ingredient brownDye = meta(Items.DYE, DyeColor.BROWN.itemMeta);

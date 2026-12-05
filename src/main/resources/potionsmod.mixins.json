@@ -18,7 +18,10 @@
     "invisibility.MobMonsterAetherMixinInvisible",
     "invisibility.MobPathfinderAccessor",
     "invisibility.MobZephyrMixinInvisible",
-    "loot.WorldFeatureLabyrinthMixin"
+    "loot.WorldFeatureLabyrinthMixin",
+    "blood.TileEntityBasketMixinBlood",
+    "blood.EntityItemMixinBlood",
+    "blood.MobMixinBlood"
   ],
   "client": [
     "invisibility.EntityRendererDispatcherMixin",

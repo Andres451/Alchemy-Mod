@@ -44,6 +44,7 @@ public class ModModels {
 				dispatcher.addDispatch(makeModel(ModItems.denseJars[i], "jar_" + c + "_dense"));
 			}
 		}
+		dispatcher.addDispatch(makeModel(ModItems.blood, "blood"));
 	}
 
 	public void registerEffectRenderers() {
@@ -65,6 +66,7 @@ public class ModModels {
 		addEffectRenderer(ModEffects.VINES, "vines.png");
 		addEffectRenderer(ModEffects.FARM, "farm.png");
 		addEffectRenderer(ModEffects.MORTALITY, "mortality.png");
+		addEffectRenderer(ModEffects.BLOOD, "blood.png");
 	}
 
 	private static void addEffectRenderer(Effect effect, String iconFile) {

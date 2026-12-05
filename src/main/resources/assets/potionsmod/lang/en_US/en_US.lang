@@ -1,3 +1,23 @@
+effect.potionsmod.regen.name=Healing
+effect.potionsmod.damage_boost.name=Damage
+effect.potionsmod.speed.name=Speed
+effect.potionsmod.dig_speed.name=Tools
+effect.potionsmod.resistance.name=Defense
+effect.potionsmod.small.name=Size
+effect.potionsmod.flight.name=Flight
+effect.potionsmod.night_vision.name=Vision
+effect.potionsmod.invisible.name=Lapsus
+effect.potionsmod.somnia.name=Somnia
+effect.potionsmod.inventory.name=Inventory
+effect.potionsmod.reach.name=Reach
+effect.potionsmod.reposition.name=Warp
+effect.potionsmod.astral.name=Astral
+effect.potionsmod.popping.name=Recall
+effect.potionsmod.vines.name=Veins
+effect.potionsmod.farm.name=Farm
+effect.potionsmod.mortality.name=Mortality
+effect.potionsmod.blood.name=Blood
+
 item.potionsmod.jar_red.name=Damage Potion
 item.potionsmod.jar_red.desc=Increases damage dealt.
 item.potionsmod.jar_green.name=Healing Potion
@@ -36,32 +56,8 @@ item.potionsmod.jar_bronze.name=Farm Potion
 item.potionsmod.jar_bronze.desc=Harvest entire fields from one crop, and nearby plants grow as you approach them.
 item.potionsmod.jar_brown.name=Mortality Potion
 item.potionsmod.jar_brown.desc=Makes you mortal. This will be your last life. If you die, it will be forever.
-
-effect.potionsmod.regen.name=Healing
-effect.potionsmod.damage_boost.name=Damage
-effect.potionsmod.speed.name=Speed
-effect.potionsmod.dig_speed.name=Tools
-effect.potionsmod.resistance.name=Defense
-effect.potionsmod.small.name=Size
-effect.potionsmod.flight.name=Flight
-effect.potionsmod.night_vision.name=Vision
-effect.potionsmod.invisible.name=Lapsus
-effect.potionsmod.somnia.name=Somnia
-effect.potionsmod.inventory.name=Inventory
-effect.potionsmod.reach.name=Reach
-effect.potionsmod.reposition.name=Warp
-effect.potionsmod.astral.name=Astral
-effect.potionsmod.popping.name=Recall
-effect.potionsmod.vines.name=Veins
-effect.potionsmod.farm.name=Farm
-effect.potionsmod.mortality.name=Mortality
-
-potionsmod.gui.alchemy_table.title=Alchemy Table
-container.potionsmod.alchemy_table.name=Alchemy Table
-tile.potionsmod.alchemy.table.name=Alchemy Table
-tile.potionsmod.alchemy.table.desc=For potion brewing.
-potionsmod.guidebook.section.alchemy=Alchemy
-options.potionsmod.effectsRightToLeft=Invert Horizontal Alignment
+item.potionsmod.jar_crimson.name=Blood Potion
+item.potionsmod.jar_crimson.desc=Enemies drop blood that can be absorbed to regain health or extend the duration of this effect.
 
 item.potionsmod.jar_red_dense.name=Dense Damage Potion
 item.potionsmod.jar_red_dense.desc=Greatly increases damage dealt for a short time.
@@ -99,6 +95,8 @@ item.potionsmod.jar_bronze_dense.name=Dense Farm Potion
 item.potionsmod.jar_bronze_dense.desc=Harvest entire fields from one crop, nearby plants grow as you approach them, and stone grows moss.
 item.potionsmod.jar_brown_dense.name=Dense Mortality Potion
 item.potionsmod.jar_brown_dense.desc=Makes you mortal. This will be your last life. If you die, it will be forever. Before the change takes effect, you become stronger, faster and invulnerable.
+item.potionsmod.jar_crimson_dense.name=Dense Blood Potion
+item.potionsmod.jar_crimson_dense.desc=Attack enemies to regain health.
 
 item.potionsmod.jar_red_diluted.name=Diluted Damage Potion
 item.potionsmod.jar_red_diluted.desc=Slightly increases damage dealt for a long time.
@@ -136,3 +134,17 @@ item.potionsmod.jar_bronze_diluted.name=Diluted Farm Potion
 item.potionsmod.jar_bronze_diluted.desc=Nearby plants grow as you approach them for a long time.
 item.potionsmod.jar_brown_diluted.name=Diluted Mortality Potion
 item.potionsmod.jar_brown_diluted.desc=Makes you mortal. This will be your last life. If you die, it will be forever. Before the change takes effect, you can fly and pass through walls.
+item.potionsmod.jar_crimson_diluted.name=Diluted Blood Potion
+item.potionsmod.jar_crimson_diluted.desc=Attack enemies to regain health that you just lost.
+
+item.potionsmod.blood.name=Blood
+item.potionsmod.blood.desc=Absorb to regain health.
+
+potionsmod.gui.alchemy_table.title=Alchemy Table
+container.potionsmod.alchemy_table.name=Alchemy Table
+tile.potionsmod.alchemy.table.name=Alchemy Table
+tile.potionsmod.alchemy.table.desc=For potion brewing.
+
+potionsmod.guidebook.section.alchemy=Alchemy
+
+options.potionsmod.effectsRightToLeft=Invert Horizontal Alignment
