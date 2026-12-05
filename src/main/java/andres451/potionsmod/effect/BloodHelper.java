@@ -69,7 +69,6 @@ public final class BloodHelper {
 		EntityItem e = new EntityItem(target.world, target.x, target.y + target.bbHeight * 0.5, target.z,
 			new ItemStack(ModItems.blood, 1, 0));
 		e.pickupDelay = 10;
-		e.lifetime = BLOOD_LIFETIME;
 		target.world.entityJoinedWorld(e);
 	}
 

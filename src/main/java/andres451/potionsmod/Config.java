@@ -86,7 +86,7 @@ public final class Config {
 	public static double MORTALITY_LOOT_CHANCE;
 
 	// BLOOD
-	public static int BLOOD_DURATION, BLOOD_HEAL, BLOOD_EXTEND, BLOOD_LIFETIME;
+	public static int BLOOD_DURATION, BLOOD_HEAL, BLOOD_EXTEND;
 	public static int BLOOD_DILUTED_HEAL, BLOOD_DILUTED_WINDOW;
 	public static double BLOOD_DROP_CHANCE, BLOOD_DENSE_STEAL;
 	public static java.util.Set<String> BLOOD_MOBS = new java.util.HashSet<>();
@@ -188,7 +188,6 @@ public final class Config {
 			.addEntry("heal_per_blood", 1)
 			.addEntry("drop_chance", "probability (0-1) that a hit drops 1 blood", 0.8)
 			.addEntry("extend_seconds", 1)
-			.addEntry("blood_lifetime", 30)
 			.addEntry("mobs", "mob class names (,MobChicken,MobCow,ModDeer,MobPig,MobSheep,MobSquid)",
 				"MobCreeper,MobGhast,MobGiant,MobSnowman,MobSpider,MobZombie,MobZombieArmored,MobZombiePig,MobWolf")
 			.addEntry("dense_lifesteal", 0.1)
@@ -273,7 +272,6 @@ public final class Config {
 		BLOOD_HEAL = CFG.getInt("Blood.heal_per_blood");
 		BLOOD_DROP_CHANCE = Math.min(1.0, Math.max(0.0, CFG.getDouble("Blood.drop_chance")));
 		BLOOD_EXTEND = Math.max(1, secs("Blood.extend_seconds"));
-		BLOOD_LIFETIME = secs("Blood.blood_lifetime");
 		BLOOD_DENSE_STEAL = CFG.getDouble("Blood.dense_lifesteal");
 		BLOOD_DILUTED_HEAL = CFG.getInt("Blood.diluted_heal_per_hit");
 		BLOOD_DILUTED_WINDOW = Math.max(1, secs("Blood.diluted_window"));
