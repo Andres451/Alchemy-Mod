@@ -31,6 +31,11 @@ public class PotionsMod implements ModInitializer {
 		CommonEvents.RECIPES_NAMESPACE_INIT.listen(key, () -> RecipeBuilder.initNameSpace(MOD_ID));
 		CommonEvents.RECIPES_READY.listen(key, ModRecipes::init);
 
+		net.minecraft.core.entity.EntityDispatcher.getInstance().addMapping(
+			andres451.potionsmod.entity.MobSoulPig.class,
+			net.minecraft.core.util.collection.NamespaceID.getPermanent(MOD_ID, "soul_pig"),
+			andres451.potionsmod.entity.MobSoulPig::new);
+
 		ModEffects.init();
 	}
 

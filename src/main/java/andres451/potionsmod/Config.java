@@ -91,6 +91,9 @@ public final class Config {
 	public static double BLOOD_DROP_CHANCE, BLOOD_DENSE_STEAL;
 	public static java.util.Set<String> BLOOD_MOBS = new java.util.HashSet<>();
 
+	// SOUL
+	public static int SOUL_DURATION, SOUL_RADIUS, SOUL_SCAN_INTERVAL, SOUL_MAX_CONVERSIONS;
+
 	// VARIANTS
 	public static double DILUTED_DURATION_FACTOR, DILUTED_STRENGTH_FACTOR;
 	public static double DENSE_DURATION_FACTOR, DENSE_STRENGTH_FACTOR;
@@ -194,6 +197,12 @@ public final class Config {
 			.addEntry("diluted_heal_per_hit", 1)
 			.addEntry("diluted_window", 3);
 
+		t.addCategory("Soul")
+			.addEntry("duration", 60)
+			.addEntry("radius", 8)
+			.addEntry("scan_interval_ticks", 10)
+			.addEntry("max_conversions_per_scan", 8);
+
 		t.addCategory("Variants")
 			.addEntry("diluted_duration_factor", 2.0)
 			.addEntry("diluted_strength_factor", 0.5)
@@ -276,6 +285,11 @@ public final class Config {
 		BLOOD_DILUTED_HEAL = CFG.getInt("Blood.diluted_heal_per_hit");
 		BLOOD_DILUTED_WINDOW = Math.max(1, secs("Blood.diluted_window"));
 		BLOOD_MOBS = parseSet(CFG.getString("Blood.mobs"));
+
+		SOUL_DURATION = secs("Soul.duration");
+		SOUL_RADIUS = Math.max(1, CFG.getInt("Soul.radius"));
+		SOUL_SCAN_INTERVAL = Math.max(1, CFG.getInt("Soul.scan_interval_ticks"));
+		SOUL_MAX_CONVERSIONS = Math.max(1, CFG.getInt("Soul.max_conversions_per_scan"));
 
 		DILUTED_DURATION_FACTOR = CFG.getDouble("Variants.diluted_duration_factor");
 		DILUTED_STRENGTH_FACTOR = CFG.getDouble("Variants.diluted_strength_factor");

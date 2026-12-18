@@ -50,6 +50,7 @@ public class PotionEffects {
 			case "chartreuse": startPopping(player, v); break;
 			case "brown": startMortality(player, v); break;
 			case "crimson": BloodHelper.start(player, v); break;
+			case "turquoise": SoulHelper.start(player, v); break;
 			case "white":
 				POPPING_ORIGIN.remove(player);
 				ModEffects.clear(player);

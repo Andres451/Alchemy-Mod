@@ -84,6 +84,7 @@ public class AlchemyRecipes {
 		Item vines = ModItems.jar("lightcyan");
 		Item farm = ModItems.jar("bronze");
 		Item blood = ModItems.jar("crimson");
+		Item soul = ModItems.jar("turquoise");
 
 		Ingredient boneMeal = meta(Items.DYE, DyeColor.WHITE.itemMeta);
 		Ingredient lapis = meta(Items.DYE, DyeColor.BLUE.itemMeta);
@@ -117,6 +118,7 @@ public class AlchemyRecipes {
 		pair(any(Blocks.SOUL_CATCHER), flying, vision, astral, acid);
 
 		pair(any(Blocks.FLOWER_RED), size, popping, blood, water);
+		pair(any(Items.STRING), size, popping, soul, water);
 
 		Ingredient greenDye = meta(Items.DYE, DyeColor.GREEN.itemMeta);
 		Ingredient brownDye = meta(Items.DYE, DyeColor.BROWN.itemMeta);

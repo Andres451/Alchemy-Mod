@@ -67,6 +67,7 @@ public class ModModels {
 		addEffectRenderer(ModEffects.FARM, "farm.png");
 		addEffectRenderer(ModEffects.MORTALITY, "mortality.png");
 		addEffectRenderer(ModEffects.BLOOD, "blood.png");
+		addEffectRenderer(ModEffects.SOUL, "soul.png");
 	}
 
 	private static void addEffectRenderer(Effect effect, String iconFile) {

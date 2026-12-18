@@ -7,12 +7,9 @@ import static andres451.potionsmod.PotionsMod.MOD_ID;
 import java.util.Collections;
 
 import andres451.potionsmod.PotionVariant;
-import andres451.potionsmod.effect.BloodHelper;
-import andres451.potionsmod.effect.FarmHelper;
+import andres451.potionsmod.effect.*;
 import andres451.potionsmod.d_interface.ISomnia;
 import andres451.potionsmod.d_interface.ISomniaSync;
-import andres451.potionsmod.effect.MortalityHelper;
-import andres451.potionsmod.effect.PotionEffects;
 import net.minecraft.core.entity.player.Player;
 import sunsetsatellite.catalyst.effects.api.effect.Effect;
 import sunsetsatellite.catalyst.effects.api.effect.EffectContainer;
@@ -182,10 +179,20 @@ public class ModEffects {
 		}
 	}.setDefaultDuration(BLOOD_DURATION);
 
+	public static final Effect SOUL = new Effect(
+		"effect." + MOD_ID + ".soul", MOD_ID + ":soul",
+		Collections.emptyList(), EffectTimeType.RESET, MAX_STACK
+	) {
+		@Override
+		public <T> void tick(EffectStack stack, EffectContainer<T> container) {
+			if (container.getParent() instanceof Player p) SoulHelper.tick(p, stack);
+		}
+	}.setDefaultDuration(SOUL_DURATION);
+
 	public static final Effect[] ALL = {
 		REGEN, SPEED, DAMAGE_BOOST, DIG_SPEED, RESISTANCE, SMALL,
 		FLIGHT, NIGHT_VISION, INVISIBLE, INVENTORY, SOMNIA, REACH,
-		REPOSITION, ASTRAL, POPPING, VINES, FARM, MORTALITY, BLOOD };
+		REPOSITION, ASTRAL, POPPING, VINES, FARM, MORTALITY, BLOOD, SOUL };
 
 	public static void init() {
 		for (Effect e : ALL) {

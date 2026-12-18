@@ -1,10 +1,13 @@
 package andres451.potionsmod;
 
+import andres451.potionsmod.entity.MobRendererSoulPig;
+import andres451.potionsmod.entity.MobSoulPig;
 import andres451.potionsmod.hud.ModHud;
 import andres451.potionsmod.registry.ModModels;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+import net.minecraft.client.render.EntityRendererDispatcher;
 import turniplabs.halplibe.event.defs.ClientEvents;
 import turniplabs.halplibe.util.dependency.Key;
 
@@ -23,5 +26,6 @@ public class PotionsModClient implements ClientModInitializer {
 	private void afterClientStart() {
 		MODELS.registerEffectRenderers();
 		ModHud.register();
+		EntityRendererDispatcher.instance.assignRenderer(MobSoulPig.class, new MobRendererSoulPig(0.7F));
 	}
 }

@@ -13,7 +13,7 @@ public class ModItems {
 		"red", "green", "blue", "cyan", "lime", "orange",
 		"purple", "skyblue", "yellow", "magenta", "pink",
 		"lightmagenta", "black", "ultramarine", "chartreuse",
-		"lightcyan", "bronze", "brown", "white", "crimson"
+		"lightcyan", "bronze", "brown", "white", "crimson", "turquoise"
 	};
 	private static final int BASE_ID = 17007;
 	private static final int BLOOD_ID = 17200;
