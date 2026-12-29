@@ -93,6 +93,8 @@ public final class Config {
 
 	// SOUL
 	public static int SOUL_DURATION, SOUL_RADIUS, SOUL_SCAN_INTERVAL, SOUL_MAX_CONVERSIONS;
+	public static int SOUL_CHICKEN_FUSE, SOUL_CHICKEN_BREAKS_BLOCKS, SOUL_CHICKEN_HURTS_OWNER;
+	public static double SOUL_CHICKEN_POWER;
 
 	// VARIANTS
 	public static double DILUTED_DURATION_FACTOR, DILUTED_STRENGTH_FACTOR;
@@ -200,8 +202,12 @@ public final class Config {
 		t.addCategory("Soul")
 			.addEntry("duration", 60)
 			.addEntry("radius", 8)
-			.addEntry("scan_interval_ticks", 10)
-			.addEntry("max_conversions_per_scan", 8);
+			.addEntry("scan_interval_ticks", "every how many ticks it checks for blocks to convert", 20)
+			.addEntry("max_conversions_per_scan", 1)
+			.addEntry("chicken_fuse_ticks","how many ticks takes the chicken to explode", 10)
+			.addEntry("chicken_explosion_power", 5.5)
+			.addEntry("chicken_explosion_breaks_blocks", 0)
+			.addEntry("chicken_explosion_hurts_owner", 0);
 
 		t.addCategory("Variants")
 			.addEntry("diluted_duration_factor", 2.0)
@@ -290,6 +296,10 @@ public final class Config {
 		SOUL_RADIUS = Math.max(1, CFG.getInt("Soul.radius"));
 		SOUL_SCAN_INTERVAL = Math.max(1, CFG.getInt("Soul.scan_interval_ticks"));
 		SOUL_MAX_CONVERSIONS = Math.max(1, CFG.getInt("Soul.max_conversions_per_scan"));
+		SOUL_CHICKEN_FUSE = Math.max(1, CFG.getInt("Soul.chicken_fuse_ticks"));
+		SOUL_CHICKEN_POWER = CFG.getDouble("Soul.chicken_explosion_power");
+		SOUL_CHICKEN_BREAKS_BLOCKS = CFG.getInt("Soul.chicken_explosion_breaks_blocks");
+		SOUL_CHICKEN_HURTS_OWNER = CFG.getInt("Soul.chicken_explosion_hurts_owner");
 
 		DILUTED_DURATION_FACTOR = CFG.getDouble("Variants.diluted_duration_factor");
 		DILUTED_STRENGTH_FACTOR = CFG.getDouble("Variants.diluted_strength_factor");

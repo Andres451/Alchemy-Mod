@@ -1,6 +1,8 @@
 package andres451.potionsmod;
 
+import andres451.potionsmod.entity.MobRendererSoulCreeper;
 import andres451.potionsmod.entity.MobRendererSoulPig;
+import andres451.potionsmod.entity.MobSoulCreeper;
 import andres451.potionsmod.entity.MobSoulPig;
 import andres451.potionsmod.hud.ModHud;
 import andres451.potionsmod.registry.ModModels;
@@ -27,5 +29,6 @@ public class PotionsModClient implements ClientModInitializer {
 		MODELS.registerEffectRenderers();
 		ModHud.register();
 		EntityRendererDispatcher.instance.assignRenderer(MobSoulPig.class, new MobRendererSoulPig(0.7F));
+		EntityRendererDispatcher.instance.assignRenderer(MobSoulCreeper.class, new MobRendererSoulCreeper(0.3F));
 	}
 }

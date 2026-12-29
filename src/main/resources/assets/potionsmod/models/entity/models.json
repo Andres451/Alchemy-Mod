@@ -3,6 +3,9 @@
     "potionsmod:soul_pig": {
       "main": "geometry.pig",
       "saddle": { "model": "geometry.pig", "inflation": 0.5 }
+    },
+    "potionsmod:soul_creeper": {
+      "main": "geometry.chicken"
     }
   }
 }

@@ -21,7 +21,8 @@
     "loot.WorldFeatureLabyrinthMixin",
     "blood.TileEntityBasketMixinBlood",
     "blood.EntityItemMixinBlood",
-    "blood.MobMixinBlood"
+    "blood.MobMixinBlood",
+    "soul.PlayerMixinSoul"
   ],
   "client": [
     "invisibility.EntityRendererDispatcherMixin",
