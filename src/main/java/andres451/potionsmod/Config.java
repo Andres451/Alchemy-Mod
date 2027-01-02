@@ -95,6 +95,8 @@ public final class Config {
 	public static int SOUL_DURATION, SOUL_RADIUS, SOUL_SCAN_INTERVAL, SOUL_MAX_CONVERSIONS;
 	public static int SOUL_CHICKEN_FUSE, SOUL_CHICKEN_BREAKS_BLOCKS, SOUL_CHICKEN_HURTS_OWNER;
 	public static double SOUL_CHICKEN_POWER;
+	public static int SOUL_STATUE_HEALTH, SOUL_STATUE_BOW_COOLDOWN;
+	public static double SOUL_STATUE_DAMAGE, SOUL_STATUE_SPEED, SOUL_STATUE_BOW_RANGE;
 
 	// VARIANTS
 	public static double DILUTED_DURATION_FACTOR, DILUTED_STRENGTH_FACTOR;
@@ -200,14 +202,19 @@ public final class Config {
 			.addEntry("diluted_window", 3);
 
 		t.addCategory("Soul")
-			.addEntry("duration", 60)
+			.addEntry("duration", 300)
 			.addEntry("radius", 8)
 			.addEntry("scan_interval_ticks", "every how many ticks it checks for blocks to convert", 20)
-			.addEntry("max_conversions_per_scan", 1)
+			.addEntry("max_conversions_per_scan", 10)
 			.addEntry("chicken_fuse_ticks","how many ticks takes the chicken to explode", 10)
 			.addEntry("chicken_explosion_power", 5.5)
 			.addEntry("chicken_explosion_breaks_blocks", 0)
-			.addEntry("chicken_explosion_hurts_owner", 0);
+			.addEntry("chicken_explosion_hurts_owner", 0)
+			.addEntry("statue_health", 20)
+			.addEntry("statue_base_damage", 4.0)
+			.addEntry("statue_speed", 3.0)
+			.addEntry("statue_bow_range", 12.0)
+			.addEntry("statue_bow_cooldown_ticks", 30);
 
 		t.addCategory("Variants")
 			.addEntry("diluted_duration_factor", 2.0)
@@ -300,6 +307,11 @@ public final class Config {
 		SOUL_CHICKEN_POWER = CFG.getDouble("Soul.chicken_explosion_power");
 		SOUL_CHICKEN_BREAKS_BLOCKS = CFG.getInt("Soul.chicken_explosion_breaks_blocks");
 		SOUL_CHICKEN_HURTS_OWNER = CFG.getInt("Soul.chicken_explosion_hurts_owner");
+		SOUL_STATUE_HEALTH = Math.max(1, CFG.getInt("Soul.statue_health"));
+		SOUL_STATUE_DAMAGE = CFG.getDouble("Soul.statue_base_damage");
+		SOUL_STATUE_SPEED = CFG.getDouble("Soul.statue_speed");
+		SOUL_STATUE_BOW_RANGE = CFG.getDouble("Soul.statue_bow_range");
+		SOUL_STATUE_BOW_COOLDOWN = Math.max(1, CFG.getInt("Soul.statue_bow_cooldown_ticks"));
 
 		DILUTED_DURATION_FACTOR = CFG.getDouble("Variants.diluted_duration_factor");
 		DILUTED_STRENGTH_FACTOR = CFG.getDouble("Variants.diluted_strength_factor");

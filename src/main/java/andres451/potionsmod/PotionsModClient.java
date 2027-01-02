@@ -1,9 +1,6 @@
 package andres451.potionsmod;
 
-import andres451.potionsmod.entity.MobRendererSoulCreeper;
-import andres451.potionsmod.entity.MobRendererSoulPig;
-import andres451.potionsmod.entity.MobSoulCreeper;
-import andres451.potionsmod.entity.MobSoulPig;
+import andres451.potionsmod.entity.*;
 import andres451.potionsmod.hud.ModHud;
 import andres451.potionsmod.registry.ModModels;
 import net.fabricmc.api.ClientModInitializer;
@@ -30,5 +27,6 @@ public class PotionsModClient implements ClientModInitializer {
 		ModHud.register();
 		EntityRendererDispatcher.instance.assignRenderer(MobSoulPig.class, new MobRendererSoulPig(0.7F));
 		EntityRendererDispatcher.instance.assignRenderer(MobSoulCreeper.class, new MobRendererSoulCreeper(0.3F));
+		EntityRendererDispatcher.instance.assignRenderer(MobSoulStatue.class, new MobRendererSoulStatue(0.5F));
 	}
 }

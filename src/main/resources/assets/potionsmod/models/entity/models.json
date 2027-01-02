@@ -6,6 +6,14 @@
     },
     "potionsmod:soul_creeper": {
       "main": "geometry.chicken"
+    },
+    "potionsmod:soul_statue": {
+      "main": "geometry.player.base.steve",
+      "main.pigman": "geometry.pigman",
+      "armor.boots": { "model": "geometry.humanoid.armor.boots", "inflation": 1 },
+      "armor.leggings": { "model": "geometry.humanoid.armor.leggings", "inflation": 0.5 },
+      "armor.chestplate": { "model": "geometry.humanoid.armor.chestplate", "inflation": 1 },
+      "armor.helmet": { "model": "geometry.humanoid.armor.helmet", "inflation": 1 }
     }
   }
 }

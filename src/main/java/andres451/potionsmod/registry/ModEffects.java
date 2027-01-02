@@ -187,6 +187,16 @@ public class ModEffects {
 		public <T> void tick(EffectStack stack, EffectContainer<T> container) {
 			if (container.getParent() instanceof Player p) SoulHelper.tick(p, stack);
 		}
+
+		@Override
+		public <T> void expired(EffectStack stack, EffectContainer<T> container) {
+			if (container.getParent() instanceof Player p) SoulHelper.end(p);
+		}
+
+		@Override
+		public <T> void removed(EffectStack stack, EffectContainer<T> container) {
+			if (container.getParent() instanceof Player p) SoulHelper.end(p);
+		}
 	}.setDefaultDuration(SOUL_DURATION);
 
 	public static final Effect[] ALL = {

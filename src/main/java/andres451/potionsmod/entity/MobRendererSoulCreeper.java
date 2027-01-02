@@ -57,7 +57,7 @@ public class MobRendererSoulCreeper extends MobRenderer<MobSoulCreeper> {
 		g *= g;
 		g *= g;
 		float s = (1.0F + g * 0.8F) * wobble;
-		float hs = (1.0F + g * 0.8F) / wobble; // TODO: check
+		float hs = (1.0F + g * 0.8F) / wobble;
 		GLRenderer.modelM4f().scale(s, hs, s);
 	}
 

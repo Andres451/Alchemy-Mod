@@ -41,6 +41,11 @@ public class PotionsMod implements ModInitializer {
 			net.minecraft.core.util.collection.NamespaceID.getPermanent(MOD_ID, "soul_creeper"),
 			andres451.potionsmod.entity.MobSoulCreeper::new);
 
+		net.minecraft.core.entity.EntityDispatcher.getInstance().addMapping(
+			andres451.potionsmod.entity.MobSoulStatue.class,
+			net.minecraft.core.util.collection.NamespaceID.getPermanent(MOD_ID, "soul_statue"),
+			andres451.potionsmod.entity.MobSoulStatue::new);
+
 		ModEffects.init();
 	}
 
